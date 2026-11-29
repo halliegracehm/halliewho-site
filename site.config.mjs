@@ -176,9 +176,9 @@ export default {
   // Mental Health Check-In: paste a Cal.com link in checkInBooking and the button books it.
   // Leave it "" and the button opens an email to you instead.
   checkInPrice: "",
-  checkInBooking: "",
+  checkInBooking: "https://cal.com/halliewho/check-in",
   // "Book a free intro chat" button. Paste a free Cal.com link here, or leave "" to use email.
-  introChatBooking: "",
+  introChatBooking: "https://cal.com/halliewho/intro-chat",
 
   // VA work is paused, so these aren't shown on the site right now. Kept here for later.
   // Monthly VA support. Hours roll into one monthly invoice.
