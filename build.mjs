@@ -262,7 +262,7 @@ fs.cpSync("games", path.join(OUT, "games"), { recursive: true });
   <div class="measure">
     <p class="kicker">Free ${cfg.habitProgram.days}-day program</p>
     <h2>Set it up.</h2>
-    <p>One habit, started small, kept going. A free workbook, a daily tracker, and a weekly email from me to keep you on track.</p>
+    <p>One habit, started small, kept going. A free workbook, a daily tracker, and a letter from me each week to keep you on track.</p>
     <div class="actions"><a class="btn" href="${r("set-it-up/")}">Start for free</a><a class="btn ghost" href="${r("work-with-me/")}">Ways to work with me</a></div>
   </div>
 </section>`,
@@ -732,7 +732,7 @@ for (const p of PATTERNS) {
     ${offering({
       kicker: `Free ${h.days}-day program`,
       name: "Set It Up: Habit Program",
-      body: `<p>Ready to build something that lasts? Pick one habit, start small, and stick with it. You'll get a weekly email from me, a printable workbook, and a ${h.days}-day tracker to keep you going. Start anytime.</p>`,
+      body: `<p>Ready to build something that lasts? Pick one habit, start small, and stick with it. You'll get a letter from me each week, a printable workbook, and a ${h.days}-day tracker to keep you going. Start anytime.</p>`,
       buttons: [["Start for free", rel(page, "set-it-up/")]],
     })}
     ${offering({
@@ -771,7 +771,7 @@ for (const p of PATTERNS) {
   write(page, layout({
     page,
     title: `Set It Up: A Free ${h.days}-Day Habit Program | Hallie Who`,
-    description: `Build one habit that lasts with Hallie's free ${h.days}-day program: a printable workbook, a daily tracker, and a weekly email to keep you going. Start anytime.`,
+    description: `Build one habit that lasts with Hallie's free ${h.days}-day program: a printable workbook, a daily tracker, and a weekly letter to keep you going. Start anytime.`,
     jsonld: [crumbs([["Home", ""], ["Set It Up", page]])],
     body: `
 <section class="first">
@@ -780,7 +780,7 @@ for (const p of PATTERNS) {
       <p class="kicker">Free ${h.days}-day program</p>
       <h1>Set it up.</h1>
       <p class="lede">One habit. Started small. Kept going.</p>
-      <p style="margin-top:16px">You don't need a new you. You need one small thing you can do even on your worst day, and someone cheering you on while you do it. Sign up and I'll send you the workbook, then one email a week for four weeks.</p>
+      <p style="margin-top:16px">You don't need a new you. You need one small thing you can do even on your worst day, and someone cheering you on while you do it. Sign up, grab the workbook, and come back here each week for a short letter from me.</p>
       <form class="walk-form" id="habit-form">
         <label class="field"><span>Your email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
         <button class="btn" type="submit">Start for free</button>
@@ -796,12 +796,20 @@ for (const p of PATTERNS) {
     <ol class="walk-days">${weeks}</ol>
   </div>
 </section>
+<section id="letters">
+  <div class="measure">
+    <h2>Your weekly letters</h2>
+    <p>Bookmark this page. At the start of each week, open that week's letter.</p>
+    ${h.letters.map((l, i) => `<details class="letter"${i === 0 ? " open" : ""}><summary>${esc(l.title)}</summary>${l.body.map((t) => `<p>${esc(t)}</p>`).join("")}<p class="sig">Hallie</p></details>`).join("")}
+  </div>
+</section>
 <section>
   <div class="measure">
     <h2>How it works</h2>
     <ol class="steps">
       <li><strong>Sign up</strong> and download your free workbook. Print it or fill it in on your phone.</li>
       <li><strong>Pick one habit</strong> and make it tiny. Walk to the mailbox. Write one sentence. Drink one glass of water.</li>
+      <li><strong>Read your letter</strong> each week and fill in that week's page.</li>
       <li><strong>Mark your tracker</strong> every day. Done, bare minimum, or missed.</li>
       <li><strong>Never miss twice.</strong> Missing one day is life. Just get back on the next day.</li>
     </ol>
@@ -834,7 +842,7 @@ for (const p of PATTERNS) {
       document.body.appendChild(form); form.submit();
     } catch (err) {}
     f.style.display = "none";
-    msg.innerHTML = 'You’re in! <a href="' + document.getElementById("workbook-link").getAttribute("href") + '">Download your workbook</a> and start Week 1 whenever you’re ready. Your first email is on its way.';
+    msg.innerHTML = 'You’re in! <a href="' + document.getElementById("workbook-link").getAttribute("href") + '">Download your workbook</a> and start Week 1 whenever you’re ready. Your Week 1 letter is just below.';
   });
 })();
 </script>`,

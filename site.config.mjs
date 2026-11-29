@@ -158,12 +158,42 @@ export default {
 
   // Set It Up: free 30-day habit program (shown on /set-it-up).
   // Signups join your Mailchimp list with "Set It Up habit program" in the QUIZRES field.
-  // Your Mailchimp journey uses that value to send the weekly emails.
+  // The weekly letters below show on the page, so no Mailchimp automation is needed.
   habitProgram: {
     name: "Set It Up",
     days: 30,
     signupLabel: "Set It Up habit program",
     workbook: "assets/set-it-up-workbook.pdf",
+    // Weekly letters shown on /set-it-up. Each paragraph is one string.
+    letters: [
+      { title: "Week 1: Pick it", body: [
+        "You did the hardest part: you started.",
+        "This week is all about one thing. Pick one habit. Just one. Then make it so small it feels almost silly. Walking for 20 minutes becomes putting your shoes on and walking to the mailbox. Journaling every night becomes writing one sentence.",
+        "Small isn't weak. Small is how things actually stick.",
+        "This week, fill in the Week 1 page in your workbook, do your tiny habit every day, and mark your tracker. The only rule: never miss twice."
+      ] },
+      { title: "Week 2: Stack it", body: [
+        "One week down. However many days you checked off, you showed up, and that counts.",
+        "This week we stack it. New habits stick faster when they ride along with something you already do without thinking. Try this: \"After I make my coffee, I will walk to the mailbox.\" \"After I plug in my phone at night, I will write one sentence.\"",
+        "Then make it easy. Shoes by the door. Journal on your pillow. Tracker where you'll see it.",
+        "Open your workbook to Week 2 and write your stack."
+      ] },
+      { title: "Week 3: Protect it", body: [
+        "I'll be honest with you. Week 3 is where most people stop. Not because they're lazy, but because real life shows up and they didn't plan for it.",
+        "So this week we protect your habit. Decide your bare minimum: what still counts on your hardest day. Then write a few if-then plans. \"If I work late, then I'll walk for two minutes before bed.\" \"If I miss a day, then I'll do it first thing the next morning.\"",
+        "Missing once is life. Missing twice is a new habit starting. You've got this."
+      ] },
+      { title: "Week 4: Own it", body: [
+        "Three weeks. This isn't something you're trying anymore. It's something you do.",
+        "This week, look back at your tracker. Which days were easy? Which were hard? What was going on? There's no wrong answer, only things to notice.",
+        "If it feels right, level it up just a little. Mailbox becomes around the block. One sentence becomes three. Open your workbook to Week 4 and finish strong."
+      ] },
+      { title: "Day 30: You did it", body: [
+        "Thirty days of showing up for yourself. Whether you checked every box or got back up after a miss, you built something.",
+        "So what's next? Keep it going, level it up, add a second habit, or start the program over with something new.",
+        "Share a photo of your tracker and tag @halliewho_. I want to celebrate with you."
+      ] }
+    ],
     weeks: [
       { name: "Pick It", days: "Days 1 to 7", what: "Choose one habit, find your real why, and make it so small you could do it on your worst day." },
       { name: "Stack It", days: "Days 8 to 14", what: "Attach your habit to something you already do every day, and set things up so it's easy to start." },
