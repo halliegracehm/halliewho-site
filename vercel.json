@@ -116,12 +116,12 @@
     },
     {
       "source": "/posts",
-      "destination": "/podcast/",
+      "destination": "/blog/",
       "permanent": true
     },
     {
       "source": "/posts/",
-      "destination": "/podcast/",
+      "destination": "/blog/",
       "permanent": true
     },
     {
@@ -231,17 +231,17 @@
     },
     {
       "source": "/posts/:path*",
-      "destination": "/podcast/",
+      "destination": "/blog/",
       "permanent": true
     },
     {
       "source": "/2025/:path*",
-      "destination": "/podcast/",
+      "destination": "/blog/",
       "permanent": true
     },
     {
       "source": "/2026/:path*",
-      "destination": "/podcast/",
+      "destination": "/blog/",
       "permanent": true
     },
     {

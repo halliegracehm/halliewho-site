@@ -7,6 +7,7 @@ import cfg from "./site.config.mjs";
 const quizzes = JSON.parse(fs.readFileSync("content/quizzes.json", "utf8"));
 const extras = JSON.parse(fs.readFileSync("content/extras.json", "utf8"));
 const EPISODES = JSON.parse(fs.readFileSync("content/episodes.json", "utf8")).sort((a, b) => b.date.localeCompare(a.date));
+const POSTS = JSON.parse(fs.readFileSync("content/posts.json", "utf8")).sort((a, b) => b.date.localeCompare(a.date));
 const GUIDES = JSON.parse(fs.readFileSync("content/guides.json", "utf8"));
 const OUT = "dist";
 const today = new Date().toISOString().slice(0, 10);
@@ -46,6 +47,7 @@ card("patterns/", "Hallie Who", "Every pattern, in one place", "The patterns we 
 card("shop/", "Innershelf Studio", "Printable journals and art prints", "Small, honest tools for the patterns you carry");
 card("journal/", "Pages for You", "A 30-day journal written only for you", "Around what you're carrying right now");
 card("podcast/", "My Inner Mind podcast", "Honest conversations about the patterns we carry", "New episodes from Hallie Who");
+card("blog/", "Hallie Who", "The blog", "Reflections from Hallie Who");
 card("walk-with-me/", "Free 21-day challenge", "Walk with me.", "20 minutes a day. One honest question to carry with you.");
 card("talk-with-hallie/", "Talk with Hallie", "Sometimes you just need someone to talk it through with", "Phone calls, walk and talks, and accountability");
 card("work-with-me/", "Work with me", "Get out of your head and into your mind.", "Walks, check-ins, conversations, and a free habit program");
@@ -56,6 +58,7 @@ for (const q of QUIZ) card(q.page, "Free quiz", q.title, q.sub);
 for (const p of PATTERNS) card(p.page, p.badge, p.title, "Take the quiz: " + p.quiz.title);
 for (const g of GUIDES) card(`guides/${g.slug}/`, g.kicker, g.title, "A free guide from a virtual assistant");
 for (const e of EPISODES) card(`podcast/${e.slug}/`, "My Inner Mind podcast", e.title, "Listen on YouTube");
+for (const b of POSTS) if (b.html) card(`blog/${b.slug}/`, "From the blog", b.title, "Read it on halliewho.com");
 const hasImg = (dir, key) => fs.existsSync(`assets/${dir}/${key}.jpg`);
 const ogFor = (page) => {
   const key = cardKey(page === "/" ? "" : page);
@@ -74,6 +77,7 @@ const NAV = [
   ["patterns/", "Patterns"],
   ["shop/", "Shop"],
   ["podcast/", "Podcast"],
+  ["blog/", "Blog"],
   ["books/", "Books"],
   ["talk-with-hallie/", "Talk with me"],
   ["work-with-me/", "Work with me"],
@@ -969,6 +973,90 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
   }));
 });
 
+// ---------- blog ----------
+// Posts live in content/posts.json. A post with "html" gets its own page at /blog/<slug>/.
+// A post without it is listed by title, and links to its podcast episode if it has one.
+// When a post goes live, point its old /YYYY/MM/DD/ address in vercel.json at the new page.
+const postPage = (b) => `blog/${b.slug}/`;
+const LIVE_POSTS = POSTS.filter((b) => b.html);
+{
+  const page = "blog/";
+  const months = {};
+  for (const b of POSTS) {
+    const k = new Date(b.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    (months[k] ||= []).push(b);
+  }
+  const row = (b) => {
+    const to = b.html ? postPage(b) : b.episode ? `podcast/${b.episode}/` : "";
+    const note = b.html ? "" : b.episode ? " · Listen to the episode" : " · Full post coming soon";
+    const inner = `
+      <span class="ep-title">${esc(b.title)}</span>
+      ${b.desc ? `<span class="ep-desc">${esc(b.desc)}</span>` : ""}
+      <span class="ep-meta">${longDate(b.date)}${note}</span>`;
+    return `<li>${to ? `<a href="${rel(page, to)}">${inner}</a>` : `<div class="ep-soon">${inner}</div>`}</li>`;
+  };
+  write(page, layout({
+    page,
+    title: "Blog: Reflections from Hallie | Hallie Who",
+    description: "Every blog post from Hallie Who, in one place: reflections on healing, slowing down, relationships, and the things we don't say out loud.",
+    jsonld: [crumbs([["Home", ""], ["Blog", page]]),
+      { "@context": "https://schema.org", "@type": "Blog", name: "Hallie Who", url: cfg.siteUrl + "/" + page, author: { "@type": "Person", name: "Hallie Who" } }],
+    body: `
+<section class="first">
+  <div class="measure">
+    <h1>The blog</h1>
+    <p class="lede">Reflections on healing, slowing down, and the things we don't say out loud. Every post is here, newest first.</p>
+    ${LIVE_POSTS.length < POSTS.length ? `<p class="small" style="margin-top:14px">I'm moving these over from my old site, so some full posts are still on their way.</p>` : ""}
+  </div>
+</section>
+<section>
+  <div class="measure">${Object.entries(months).map(([m, list]) => `
+  <h2 class="ep-month">${esc(m)}</h2>
+  <ol class="eps">${list.map(row).join("")}</ol>`).join("")}
+  </div>
+</section>`,
+  }));
+}
+
+// Each post
+LIVE_POSTS.forEach((b, i) => {
+  const page = postPage(b);
+  const ep = EPISODES.find((e) => e.slug === b.episode);
+  const desc = clip(b.desc || b.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  const more = [LIVE_POSTS[i - 1], LIVE_POSTS[i + 1]].filter(Boolean);
+  write(page, layout({
+    page,
+    ogType: "article",
+    title: b.title.length > 58 ? b.title : `${b.title} | Hallie Who`,
+    description: desc,
+    jsonld: [
+      crumbs([["Home", ""], ["Blog", "blog/"], [b.title, page]]),
+      { "@context": "https://schema.org", "@type": "BlogPosting", headline: b.title, url: cfg.siteUrl + "/" + page, datePublished: b.date, description: desc, author: { "@type": "Person", name: "Hallie Who" } },
+    ],
+    body: `
+<section class="first"><article>
+  <div class="measure">
+    <p class="kicker"><a href="${rel(page, "blog/")}">The blog</a></p>
+    <h1 class="ep-h1">${esc(b.title)}</h1>
+    <p class="small"><time datetime="${b.date}">${longDate(b.date)}</time></p>
+    <div class="post">${b.html}</div>
+    ${ep ? `<div class="offer">
+      <h3>Listen to the episode</h3>
+      <p>${esc(ep.title)}</p>
+      <div class="actions"><a class="btn" href="${rel(page, epPage(ep))}">Go to the episode</a></div>
+    </div>` : ""}
+  </div>
+</article></section>
+<section>
+  <div class="measure">
+    <h2>Keep reading</h2>
+    <ul class="related">${more.map((x) => `<li><a href="${rel(page, postPage(x))}">${esc(x.title)}</a></li>`).join("")}</ul>
+    <p style="margin-top:18px"><a href="${rel(page, "blog/")}">See every post</a></p>
+  </div>
+</section>`,
+  }));
+});
+
 // ---------- app pages: support, terms, privacy ----------
 // These addresses are linked from the My Inner Mind App Store listing. Keep the paths the same.
 const legalPage = (page, title, description, h1, updated, sections) => write(page, layout({
@@ -1052,7 +1140,7 @@ write("404.html", layout({ canonicalPage: "404.html",
 }));
 
 // Sitemap and robots
-const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "books/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
+const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${cfg.siteUrl}/${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
