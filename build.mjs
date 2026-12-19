@@ -881,14 +881,14 @@ const seriesOf = (e) => (e.series && e.series !== SHOW ? e.series : "");
     title: `${SHOW} Podcast: Every Episode, Summarized | Hallie Who`,
     description: `Summaries of every ${SHOW} podcast episode (formerly My Sister's Closet) with Hallie: friendship, emotional intelligence, adoption, boundaries, healing, and growth.`,
     jsonld: [crumbs([["Home", ""], ["Podcast", page]]),
-      { "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW, url: cfg.siteUrl + "/" + page, webFeed: "https://feed.podbean.com/halliegracehm/feed.xml",
+      { "@context": "https://schema.org", "@type": "PodcastSeries", name: SHOW, url: cfg.siteUrl + "/" + page, webFeed: "https://anchor.fm/s/11ba43244/podcast/rss",
         description: "Honest conversations about life, growth, relationships, healing, and community.", author: { "@type": "Person", name: "Hallie Who" } }],
     body: `
 <section class="first">
   <div class="measure">
     <h1>The podcast</h1>
     <p class="lede">${SHOW} is a space for honest conversations about life, growth, relationships, healing, and everything we carry along the way. It started as My Sister's Closet. Every episode is here, with a short summary so you can find the one you need.</p>
-    <div class="actions"><a class="btn" href="${or(cfg.podcastUrl)}">Watch on YouTube</a><a class="btn ghost" href="https://halliegracehm.podbean.com">Listen on Podbean</a>${cfg.podcastInstagramUrl ? `<a class="btn ghost" href="${cfg.podcastInstagramUrl}">Follow on Instagram</a>` : ""}</div>
+    <div class="actions"><a class="btn" href="${or(cfg.podcastUrl)}">Watch on YouTube</a><a class="btn ghost" href="https://open.spotify.com/show/3j1tgy99SsRAI7jT7Lfjmf">Listen on Spotify</a>${cfg.podcastInstagramUrl ? `<a class="btn ghost" href="${cfg.podcastInstagramUrl}">Follow on Instagram</a>` : ""}</div>
     <p class="small" style="margin-top:14px">${EPISODES.length} episodes and counting.</p>
   </div>
 </section>
@@ -933,7 +933,7 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
     <h1 class="ep-h1">${esc(e.title)}</h1>
     <p class="small"><time datetime="${e.date}">${longDate(e.date)}</time> · ${mins(e.secs)}</p>
     ${e.audio ? `<audio class="player" controls preload="none" src="${e.audio}"></audio>` : ""}
-    <div class="actions" style="margin-top:${e.audio ? 14 : 22}px"><a class="btn${e.audio ? " ghost" : ""}" href="${e.listen}">Listen on Podbean</a><a class="btn ghost" href="${or(cfg.podcastUrl)}">Watch on YouTube</a></div>
+    <div class="actions" style="margin-top:${e.audio ? 14 : 22}px"><a class="btn${e.audio ? " ghost" : ""}" href="https://open.spotify.com/show/3j1tgy99SsRAI7jT7Lfjmf">Listen on Spotify</a><a class="btn ghost" href="${or(cfg.podcastUrl)}">Watch on YouTube</a></div>
     <div class="depth">
       <h2 class="ep-h2">What this episode is about</h2>
       ${e.summary.map((p) => `<p class="body-serif">${esc(p)}</p>`).join("")}
