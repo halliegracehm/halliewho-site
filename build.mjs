@@ -957,8 +957,8 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
     ${e.care ? `<p class="small" style="margin-top:28px">If you're struggling, you don't have to carry it alone. In the US, call or text 988 to reach the Suicide and Crisis Lifeline any time.</p>` : ""}
     <p class="tags">${e.topics.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
     <div class="offer">
-      <h3>Keep thinking about it</h3>
-      <p>Journal through what came up in the My Inner Mind app, or take a free quiz to name the pattern behind it.</p>
+      <h3>Say it out loud (anonymously)</h3>
+      <p>Answer this episode's question in the Confession Booth, the free anonymous space in the My Inner Mind app. Or take a free quiz to name the pattern behind it.</p>
       <div class="actions"><a class="btn" href="${or(cfg.appStoreUrl)}">Get the app</a><a class="btn ghost" href="${rel(page, "find-your-pattern/")}">Find your pattern</a></div>
     </div>
   </div>
@@ -1045,6 +1045,11 @@ LIVE_POSTS.forEach((b, i) => {
       <p>${esc(ep.title)}</p>
       <div class="actions"><a class="btn" href="${rel(page, epPage(ep))}">Go to the episode</a></div>
     </div>` : ""}
+    <div class="offer">
+      <h3>Say it out loud (anonymously)</h3>
+      <p>If this post stirred something up, the Confession Booth is a free, anonymous space in the My Inner Mind app to say the thing you've never said out loud.</p>
+      <div class="actions"><a class="btn" href="${or(cfg.appStoreUrl)}">Get the app</a></div>
+    </div>
   </div>
 </article></section>
 <section>
@@ -1140,6 +1145,12 @@ write("404.html", layout({ canonicalPage: "404.html",
 }));
 
 // Sitemap and robots
+// The newest episode, for the "New on the podcast" card in the My Inner Mind app
+{
+  const e = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (e) fs.writeFileSync(path.join(OUT, "latest-episode.json"), JSON.stringify({ slug: e.slug, title: e.title, date: e.date, desc: e.desc, question: e.reflect || "", url: `${cfg.siteUrl}/${epPage(e)}` }, null, 2));
+}
+
 const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
