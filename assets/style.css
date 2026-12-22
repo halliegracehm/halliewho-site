@@ -290,3 +290,13 @@ section.first { border-top: 0; padding-top: 40px; }
 .letter summary { cursor: pointer; font-family: var(--serif); font-size: 24px; color: var(--violet-deep); list-style-position: inside; }
 .letter p { margin-top: 12px; }
 .letter .sig { font-family: var(--serif); font-style: italic; font-size: 20px; }
+
+/* Blog */
+.ep-soon { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; }
+.ep-soon .ep-title { color: var(--ink-soft); }
+.post { margin-top: 28px; font-size: 18px; line-height: 1.7; }
+.post > * + * { margin-top: 18px; }
+.post h2, .post h3 { margin-top: 34px; }
+.post ul, .post ol { padding-left: 22px; }
+.post img { max-width: 100%; height: auto; border-radius: 14px; display: block; }
+.post blockquote { border-left: 3px solid var(--rose); padding-left: 18px; font-family: var(--serif); font-size: 23px; font-style: italic; }
