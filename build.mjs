@@ -937,7 +937,7 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
     <h1 class="ep-h1">${esc(e.title)}</h1>
     <p class="small"><time datetime="${e.date}">${longDate(e.date)}</time> · ${mins(e.secs)}</p>
     ${e.audio ? `<audio class="player" controls preload="none" src="${e.audio}"></audio>` : ""}
-    <div class="actions" style="margin-top:${e.audio ? 14 : 22}px"><a class="btn${e.audio ? " ghost" : ""}" href="https://open.spotify.com/show/3j1tgy99SsRAI7jT7Lfjmf">Listen on Spotify</a><a class="btn ghost" href="${or(cfg.podcastUrl)}">Watch on YouTube</a></div>
+    <div class="actions" style="margin-top:${e.audio ? 14 : 22}px"><a class="btn${e.audio ? " ghost" : ""}" href="https://open.spotify.com/show/3j1tgy99SsRAI7jT7Lfjmf">Listen on Spotify</a><a class="btn ghost" href="${or(e.youtube || cfg.podcastUrl)}">Watch on YouTube</a></div>
     <div class="depth">
       <h2 class="ep-h2">What this episode is about</h2>
       ${e.summary.map((p) => `<p class="body-serif">${esc(p)}</p>`).join("")}
@@ -946,10 +946,10 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
       <h2 class="ep-h2">Chapters</h2>
       <ol class="chapters">${e.chapters.map((c) => `<li><a href="#t=${c.t}" data-t="${c.t}"><span class="ch-time">${stamp(c.t)}</span>${esc(c.title)}</a></li>`).join("")}</ol>
     </div>` : ""}
-    <div class="depth">
+    ${e.takeaways.length ? `<div class="depth">
       <h2 class="ep-h2">Takeaways</h2>
       <ul class="takeaways">${e.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-    </div>
+    </div>` : ""}
     <div class="depth">
       <h2 class="ep-h2">A question to sit with</h2>
       <ul class="prompts"><li>${esc(e.reflect)}</li></ul>
