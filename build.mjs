@@ -53,7 +53,7 @@ card("talk-with-hallie/", "Talk with Hallie", "Sometimes you just need someone t
 card("work-with-me/", "Work with me", "Get out of your head and into your mind.", "Walks, check-ins, conversations, and a free habit program");
 card("set-it-up/", "Free 30-day program", "Set it up.", "One habit, started small, kept going.");
 card("guides/", "Free guides", "Free guides for creators and small shops", "Simple ways to save time and grow your list");
-card("books/", "Books", "Books by Hallie Who", "A picture book and a memoir on the way");
+card("books/", "Books", "Books by Hallie Who", "The Set It Down planner, a picture book, and a memoir on the way");
 for (const q of QUIZ) card(q.page, "Free quiz", q.title, q.sub);
 for (const p of PATTERNS) card(p.page, p.badge, p.title, "Take the quiz: " + p.quiz.title);
 for (const g of GUIDES) card(`guides/${g.slug}/`, g.kicker, g.title, "A free guide from a virtual assistant");
@@ -497,20 +497,20 @@ for (const p of PATTERNS) {
     <p class="small">${esc(bk.kind)}</p>
     <p style="margin-top:8px">${esc(bk.blurb)}</p>
     <div class="actions" style="margin-top:16px">${bk.buyUrl
-      ? `<a class="btn" href="${bk.buyUrl}">Buy the book</a>`
+      ? `<a class="btn" href="${bk.buyUrl}">${esc(bk.buyLabel || "Buy the book")}</a>`
       : `<a class="btn ghost" href="${cfg.bookLaunchSignup}">Get notified when it's out</a>`}${bk.gamesUrl ? `<a class="btn ghost" href="${rel(page, bk.gamesUrl)}">Play Flamie's games</a>` : ""}</div>
   </div>`).join("");
   write(page, layout({
     page,
-    title: "Books by Hallie Who: Underneath a Large Leafy Tree and What Are You",
-    description: "Books by Hallie Who, including the children's picture book Underneath a Large Leafy Tree and the memoir What Are You.",
+    title: "Books by Hallie Who: Set It Down Planner, Picture Book and Memoir",
+    description: "Books by Hallie Who: the Set It Down guided weekly planner, the picture book Underneath a Large Leafy Tree, and a memoir on the way.",
     jsonld: [crumbs([["Home", ""], ["Books", page]]),
       ...cfg.books.map((bk) => ({ "@context": "https://schema.org", "@type": "Book", name: bk.title, author: { "@type": "Person", name: "Hallie Who" }, description: bk.blurb }))],
     body: `
 <section class="first">
   <div class="measure">
     <h1>Books</h1>
-    <p class="lede">Stories for the little ones, and the one I needed to write for myself.</p>
+    <p class="lede">A planner for a clearer mind, a story for the little ones, and the one I needed to write for myself.</p>
   </div>
 </section>
 <section>
@@ -957,8 +957,8 @@ document.querySelectorAll(".chapters a").forEach((a) => a.addEventListener("clic
     ${e.care ? `<p class="small" style="margin-top:28px">If you're struggling, you don't have to carry it alone. In the US, call or text 988 to reach the Suicide and Crisis Lifeline any time.</p>` : ""}
     <p class="tags">${e.topics.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
     <div class="offer">
-      <h3>Keep thinking about it</h3>
-      <p>Journal through what came up in the My Inner Mind app, or take a free quiz to name the pattern behind it.</p>
+      <h3>Say it out loud (anonymously)</h3>
+      <p>Answer this episode's question in the Confession Booth, the free anonymous space in the My Inner Mind app. Or take a free quiz to name the pattern behind it.</p>
       <div class="actions"><a class="btn" href="${or(cfg.appStoreUrl)}">Get the app</a><a class="btn ghost" href="${rel(page, "find-your-pattern/")}">Find your pattern</a></div>
     </div>
   </div>
@@ -1045,6 +1045,11 @@ LIVE_POSTS.forEach((b, i) => {
       <p>${esc(ep.title)}</p>
       <div class="actions"><a class="btn" href="${rel(page, epPage(ep))}">Go to the episode</a></div>
     </div>` : ""}
+    <div class="offer">
+      <h3>Say it out loud (anonymously)</h3>
+      <p>If this post stirred something up, the Confession Booth is a free, anonymous space in the My Inner Mind app to say the thing you've never said out loud.</p>
+      <div class="actions"><a class="btn" href="${or(cfg.appStoreUrl)}">Get the app</a></div>
+    </div>
   </div>
 </article></section>
 <section>
@@ -1140,6 +1145,12 @@ write("404.html", layout({ canonicalPage: "404.html",
 }));
 
 // Sitemap and robots
+// The newest episode, for the "New on the podcast" card in the My Inner Mind app
+{
+  const e = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (e) fs.writeFileSync(path.join(OUT, "latest-episode.json"), JSON.stringify({ slug: e.slug, title: e.title, date: e.date, desc: e.desc, question: e.reflect || "", url: `${cfg.siteUrl}/${epPage(e)}` }, null, 2));
+}
+
 const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
