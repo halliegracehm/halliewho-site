@@ -53,7 +53,7 @@ card("talk-with-hallie/", "Talk with Hallie", "Sometimes you just need someone t
 card("work-with-me/", "Work with me", "Get out of your head and into your mind.", "Walks, check-ins, conversations, and a free habit program");
 card("set-it-up/", "Free 30-day program", "Set it up.", "One habit, started small, kept going.");
 card("guides/", "Free guides", "Free guides for creators and small shops", "Simple ways to save time and grow your list");
-card("books/", "Books", "Books by Hallie Who", "A picture book and a memoir on the way");
+card("books/", "Books", "Books by Hallie Who", "The Set It Down planner, a picture book, and a memoir on the way");
 for (const q of QUIZ) card(q.page, "Free quiz", q.title, q.sub);
 for (const p of PATTERNS) card(p.page, p.badge, p.title, "Take the quiz: " + p.quiz.title);
 for (const g of GUIDES) card(`guides/${g.slug}/`, g.kicker, g.title, "A free guide from a virtual assistant");
@@ -497,20 +497,20 @@ for (const p of PATTERNS) {
     <p class="small">${esc(bk.kind)}</p>
     <p style="margin-top:8px">${esc(bk.blurb)}</p>
     <div class="actions" style="margin-top:16px">${bk.buyUrl
-      ? `<a class="btn" href="${bk.buyUrl}">Buy the book</a>`
+      ? `<a class="btn" href="${bk.buyUrl}">${esc(bk.buyLabel || "Buy the book")}</a>`
       : `<a class="btn ghost" href="${cfg.bookLaunchSignup}">Get notified when it's out</a>`}${bk.gamesUrl ? `<a class="btn ghost" href="${rel(page, bk.gamesUrl)}">Play Flamie's games</a>` : ""}</div>
   </div>`).join("");
   write(page, layout({
     page,
-    title: "Books by Hallie Who: Underneath a Large Leafy Tree and What Are You",
-    description: "Books by Hallie Who, including the children's picture book Underneath a Large Leafy Tree and the memoir What Are You.",
+    title: "Books by Hallie Who: Set It Down Planner, Picture Book and Memoir",
+    description: "Books by Hallie Who: the Set It Down guided weekly planner, the picture book Underneath a Large Leafy Tree, and a memoir on the way.",
     jsonld: [crumbs([["Home", ""], ["Books", page]]),
       ...cfg.books.map((bk) => ({ "@context": "https://schema.org", "@type": "Book", name: bk.title, author: { "@type": "Person", name: "Hallie Who" }, description: bk.blurb }))],
     body: `
 <section class="first">
   <div class="measure">
     <h1>Books</h1>
-    <p class="lede">Stories for the little ones, and the one I needed to write for myself.</p>
+    <p class="lede">A planner for a clearer mind, a story for the little ones, and the one I needed to write for myself.</p>
   </div>
 </section>
 <section>
