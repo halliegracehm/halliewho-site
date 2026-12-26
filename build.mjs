@@ -1331,6 +1331,26 @@ ${pages.map((p) => `  <url><loc>${cfg.siteUrl}/${p}</loc><lastmod>${today}</last
   <media:content url="${img}" medium="image" type="image/jpeg"/>
 </item>`;
   });
+  // Extra pins for the My Inner Mind app (images made by tools/make-app-pins.py).
+  const appPins = [
+    ["app-pin-today", "Your day, in one gentle place: the My Inner Mind app", "Daily messages, voice notes, and journaling prompts in one calm app. A self care and journaling app for anyone carrying a lot. Free to start on iPhone or online."],
+    ["app-pin-booth", "Say the thing you've never said out loud", "The Confession Booth in the My Inner Mind app is an anonymous, kind space to share what you're carrying and hear \"me too.\" Free to start on iPhone or online."],
+    ["app-pin-challenges", "Small, kind challenges for your mental wellness", "Joy Bingo, the Set It Down Walk, and a monthly show-up calendar. Free self care challenges in the My Inner Mind app, on iPhone or online."],
+  ];
+  for (const [key, title, desc] of appPins) {
+    if (!hasImg("pins", key)) continue;
+    const img = `${cfg.siteUrl}/assets/pins/${key}.jpg`;
+    const link = `${cfg.siteUrl}/my-inner-mind/?pin=${key.replace("app-pin-", "")}`;
+    items.push(`<item>
+  <title>${esc(title)}</title>
+  <link>${link}</link>
+  <guid isPermaLink="true">${link}</guid>
+  <description>${esc(desc)}</description>
+  <pubDate>${rfc("2026-12-26")}</pubDate>
+  <enclosure url="${img}" type="image/jpeg" length="0"/>
+  <media:content url="${img}" medium="image" type="image/jpeg"/>
+</item>`);
+  }
   write("pins.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
