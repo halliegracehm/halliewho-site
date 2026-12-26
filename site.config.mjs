@@ -34,7 +34,7 @@ export default {
     sunday: { name: "Sunday Setup Weekly Reflection", price: "$3.00", url: "https://www.etsy.com/listing/4488257562/sunday-setup-weekly-reflection-journal", why: "Plan your week around what you need, not just what's due.", img: "https://i.etsystatic.com/64597155/r/il/a3d8f2/7971191690/il_794xN.7971191690_b24z.jpg" },
     grat10: { name: "10-Day Gratitude Journal", price: "$3.75", url: "https://www.etsy.com/listing/4481340072/10-day-gratitude-journal-daily", why: "Ten days of noticing what's already good.", img: "https://i.etsystatic.com/64597155/r/il/df5597/8694595034/il_794xN.8694595034_oyyz.jpg" },
     gratitude: { name: "Gratitude Journal, Volume 1", price: "$6.00", url: "https://www.etsy.com/listing/4481090029/gratitude-journal-volume-1", why: "A gentle daily practice for a fuller heart.", img: "https://i.etsystatic.com/64597155/r/il/76c3d8/7913189625/il_794xN.7913189625_djo3.jpg" },
-    planner: { name: "Set It Down: A Guided Weekly Planner", price: "$9.99 · Paperback", url: "https://www.amazon.com/dp/B0HN3NLFDV", why: "52 undated weeks, each with a lesson from my podcast, a reflection prompt, and space to plan your week. Start any week you want, even this one.", go: "See it on Amazon" }
+    planner: { name: "Set It Down: A Guided Weekly Planner", price: "$9.99 · Paperback", url: "https://www.amazon.com/dp/B0HN3NLFDV", why: "52 undated weeks, each with a lesson from my podcast, a reflection prompt, and space to plan your week. Start any week you want, even this one.", go: "See it on Amazon", img: "/assets/set-it-down-cover.jpg" }
   },
   // Art prints (digital downloads) shown on /shop. Newest favorites first.
   artPrints: [
