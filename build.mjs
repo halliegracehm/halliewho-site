@@ -183,7 +183,7 @@ const pickCards = (list) => `<div class="picks">${list.map((x) => `
     ${x.img ? `<img class="pick-img" src="${x.img}" alt="${esc(x.name)}" loading="lazy" width="794" height="635">` : ""}
     <span class="pick-name">${esc(x.name)}</span>
     <span class="pick-why">${esc(x.why)}</span>
-    <span class="pick-foot"><span class="pick-price">${esc(x.price)}</span><span class="pick-go">See it on Etsy</span></span>
+    <span class="pick-foot"><span class="pick-price">${esc(x.price)}</span><span class="pick-go">${esc(x.go || "See it on Etsy")}</span></span>
   </a>`).join("")}</div>`;
 
 // ---------- pages ----------
@@ -403,19 +403,26 @@ for (const p of PATTERNS) {
 // Shop
 {
   const page = "shop/";
-  const all = Object.values(cfg.products);
+  const all = Object.values(cfg.products).filter((x) => !x.go);
   write(page, layout({
     page,
     title: "Shop: Printable Journals, Workbooks, and a Personalized Journal | Hallie Who",
-    description: "Printable journals, gratitude pages, affirmations, a year in review workbook, and original art prints from Innershelfstudio, plus Pages for You, a 30-day journal written for you.",
+    description: "Printable journals, gratitude pages, affirmations, original art prints from Innershelfstudio, the Set It Down planner, plus Pages for You, a 30-day journal written for you.",
     jsonld: [crumbs([["Home", ""], ["Shop", page]])],
     body: `
 <section class="first">
   <div class="measure">
     <h1>Shop</h1>
-    <p class="lede">Small, honest tools for the patterns you're working on, and art for the walls you look at every day. Everything is a digital download you can print at home.</p>
+    <p class="lede">Small, honest tools for the patterns you're working on, and art for the walls you look at every day. Most of it is a digital download you can print at home.</p>
     ${journalOffer(null, "Pages for You", `A 30-day journal written only for you, around what you're carrying right now. ${cfg.journalPrice}.`, "shop",
       `<a class="btn ghost" href="${rel(page, "journal/")}">How it works</a>`)}
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>The Set It Down planner</h2>
+    <p>My guided weekly planner, printed and shipped by Amazon.</p>
+    ${pickCards([cfg.products.planner])}
   </div>
 </section>
 <section>

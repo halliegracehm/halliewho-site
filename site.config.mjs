@@ -34,7 +34,7 @@ export default {
     sunday: { name: "Sunday Setup Weekly Reflection", price: "$3.00", url: "https://www.etsy.com/listing/4488257562/sunday-setup-weekly-reflection-journal", why: "Plan your week around what you need, not just what's due.", img: "https://i.etsystatic.com/64597155/r/il/a3d8f2/7971191690/il_794xN.7971191690_b24z.jpg" },
     grat10: { name: "10-Day Gratitude Journal", price: "$3.75", url: "https://www.etsy.com/listing/4481340072/10-day-gratitude-journal-daily", why: "Ten days of noticing what's already good.", img: "https://i.etsystatic.com/64597155/r/il/df5597/8694595034/il_794xN.8694595034_oyyz.jpg" },
     gratitude: { name: "Gratitude Journal, Volume 1", price: "$6.00", url: "https://www.etsy.com/listing/4481090029/gratitude-journal-volume-1", why: "A gentle daily practice for a fuller heart.", img: "https://i.etsystatic.com/64597155/r/il/76c3d8/7913189625/il_794xN.7913189625_djo3.jpg" },
-    yearReview: { name: "2026 Year in Review + 2027 Intentions", price: "$7.00", url: "https://www.etsy.com/listing/4593392405/2026-reflection-journal-2027-intentions", why: "A 15-page workbook to look back honestly and walk into 2027 on purpose.", img: "https://i.etsystatic.com/64597155/r/il/786d9a/8709442933/il_794xN.8709442933_alk7.jpg" }
+    planner: { name: "Set It Down: A Guided Weekly Planner", price: "$9.99 · Paperback", url: "https://www.amazon.com/dp/B0HN3NLFDV", why: "52 undated weeks, each with a lesson from my podcast, a reflection prompt, and space to plan your week. Start any week you want, even this one.", go: "See it on Amazon" }
   },
   // Art prints (digital downloads) shown on /shop. Newest favorites first.
   artPrints: [
@@ -52,7 +52,7 @@ export default {
     { name: "Abstract Pattern", why: "Minimal meets maximal in one busy, happy print.", url: "https://www.etsy.com/listing/4495863604", img: "https://i.etsystatic.com/64597155/r/il/92c4cb/7959752480/il_794xN.7959752480_63vs.jpg" }
   ],
   // Shown in the "From the shop" row on the homepage (product keys above).
-  homeShop: ["yearReview", "emotion", "braindump"],
+  homeShop: ["planner", "emotion", "braindump"],
 
   // Which printable each result recommends: "quizNumber:resultKey": product
   picks: {
@@ -64,7 +64,7 @@ export default {
     "5:E": "braindump", "5:R": "sunday", "5:S": "emotion", "5:U": "emotion", "5:C": "gratitude"
   },
   // Shown to everyone alongside their pick (seasonal). Set to "" to turn off.
-  seasonalPick: "yearReview",
+  seasonalPick: "planner",
 
   // Books (shown on /books). Add a buyUrl when a book is for sale and the
   // button switches from "Get notified" to "Buy the book".
