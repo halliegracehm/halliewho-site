@@ -777,6 +777,12 @@ for (const p of PATTERNS) {
 </section>
 <section>
   <div class="measure">
+    <h2>A little about me</h2>
+    <p>I have a bachelor's degree in Human Development and Family Studies from the University of Montevallo. In December 2026 I completed <a href="https://coursera.org/verify/NV9WVN3F1UXW">Psychological First Aid</a>, an online course from Johns Hopkins University on Coursera, so I know how to listen well, help you feel steadier, and point you to more support when you need it.</p>
+  </div>
+</section>
+<section>
+  <div class="measure">
     <h2>Before you book</h2>
     <p>These are conversations, not therapy, counseling, or crisis services. I'm not a licensed mental health professional. If you're in crisis or thinking about hurting yourself, call or text 988 to reach the Suicide and Crisis Lifeline, any time.</p>
     <p>Not ready to talk yet? <a href="${rel(page, "find-your-pattern/")}">Start with a quiz</a>, or join the free <a href="${rel(page, "walk-with-me/")}">Walk With Me challenge</a>.</p>
