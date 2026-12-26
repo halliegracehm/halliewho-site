@@ -714,8 +714,8 @@ for (const p of PATTERNS) {
     <figure class="portrait"><img src="${rel(page, "assets/walk-bridge.jpg")}" alt="Hallie on a footbridge on a wooded trail" loading="lazy"></figure>
     <div class="measure">
       <h2>Want to walk together for real?</h2>
-      <p>Set It Down Saturdays are in-person community walks near Birmingham. And if you'd rather talk while you walk, book a <a href="${rel(page, "talk-with-hallie/")}">Walk &amp; Talk</a> with me, by phone or in person.</p>
-      <div class="actions"><a class="btn ghost" href="${rel(page, "talk-with-hallie/")}">Book a Walk &amp; Talk</a></div>
+      <p>Set It Down Saturdays are in-person community walks near Birmingham. Join the <a href="${cfg.hikeGroupUrl}">Facebook group</a> for hike dates and updates. And if you'd rather talk while you walk, book a <a href="${rel(page, "talk-with-hallie/")}">Walk &amp; Talk</a> with me, by phone or in person.</p>
+      <div class="actions"><a class="btn" href="${cfg.hikeGroupUrl}">Get hike updates</a><a class="btn ghost" href="${rel(page, "talk-with-hallie/")}">Book a Walk &amp; Talk</a></div>
     </div>
   </div>
 </section>
@@ -879,7 +879,7 @@ for (const p of PATTERNS) {
       name: "Set It Down",
       photo: "assets/walk-trail.jpg",
       body: `<p>Sometimes the best thing you can do is put it down for a minute. Join a Set It Down hike near Birmingham, or start the free ${cfg.walkChallenge.days}-day Walk With Me challenge anytime, from wherever you are. Get out, get moving, and leave a little weight on the trail.</p>`,
-      buttons: [["Start the walking challenge", rel(page, "walk-with-me/")], ["Follow for hike dates", cfg.instagramUrl]],
+      buttons: [["Start the walking challenge", rel(page, "walk-with-me/")], ["Follow for hike dates", cfg.hikeGroupUrl]],
     })}
     ${offering({
       kicker: `Free ${h.days}-day program`,
