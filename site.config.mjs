@@ -75,6 +75,7 @@ export default {
       title: "Set It Down: A Guided Weekly Planner for a Clearer Mind",
       kind: "Guided planner, paperback",
       blurb: "Plan your week, your days, and your year with the lessons from the My Inner Mind podcast built right in. A place to set down what you've been carrying and make room for what matters.",
+      cover: "assets/set-it-down-book.jpg",
       status: "Available now",
       buyUrl: "https://www.amazon.com/dp/B0HN3NLFDV",
       buyLabel: "Buy it on Amazon"
