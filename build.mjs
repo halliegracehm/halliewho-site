@@ -53,6 +53,7 @@ card("talk-with-hallie/", "Talk with Hallie", "Sometimes you just need someone t
 card("work-with-me/", "Work with me", "Get out of your head and into your mind.", "Walks, check-ins, conversations, and a free habit program");
 card("set-it-up/", "Free 30-day program", "Set it up.", "One habit, started small, kept going.");
 card("guides/", "Free guides", "Free guides for creators and small shops", "Simple ways to save time and grow your list");
+card("leafy-tree/", "Underneath a Large Leafy Tree", "Flamie's world", "The picture book, free games, and printable pages for little ones");
 card("books/", "Books", "Books by Hallie Who", "The Set It Down planner, a picture book, and a memoir on the way");
 for (const q of QUIZ) card(q.page, "Free quiz", q.title, q.sub);
 for (const p of PATTERNS) card(p.page, p.badge, p.title, "Take the quiz: " + p.quiz.title);
@@ -79,6 +80,7 @@ const NAV = [
   ["podcast/", "Podcast"],
   ["blog/", "Blog"],
   ["books/", "Books"],
+  ["leafy-tree/", "Leafy Tree"],
   ["talk-with-hallie/", "Talk with me"],
   ["work-with-me/", "Work with me"],
 ];
@@ -523,6 +525,68 @@ for (const p of PATTERNS) {
 <section>
   <div class="measure">
     ${books}
+  </div>
+</section>`,
+  }));
+}
+
+
+// Underneath a Large Leafy Tree: the book, Flamie's games and printables
+{
+  const page = "leafy-tree/";
+  const bk = cfg.books.find((x) => x.title === "Underneath a Large Leafy Tree");
+  const games = [
+    ["shapes/", "Shape & Color Match", "Shapes, colors and first Spanish words"],
+    ["leaves/", "Catch the Falling Leaves", "Counting and quick taps"],
+    ["shape-drop/", "Shape Drop", "Drag each shape home"],
+    ["find-friends/", "Find Flamie's Friends", "Looking closely"],
+    ["nature-match/", "Nature Match", "Memory and matching"],
+  ];
+  write(page, layout({
+    page,
+    title: "Underneath a Large Leafy Tree: Flamie's Book, Free Games and Printables | Hallie Who",
+    description: "Meet Flamie the owl. The picture book Underneath a Large Leafy Tree by Hallie Morrison, illustrated by Crystal Ramos, plus free learning games for ages 2 to 6 and printable pages on the way.",
+    jsonld: [crumbs([["Home", ""], ["Underneath a Large Leafy Tree", page]]),
+      { "@context": "https://schema.org", "@type": "Book", name: "Underneath a Large Leafy Tree", author: { "@type": "Person", name: "Hallie Morrison" }, illustrator: { "@type": "Person", name: "Crystal Ramos" }, description: bk ? bk.blurb : "" }],
+    body: `
+<section class="first">
+  <div class="measure">
+    <p class="kicker">For little ones</p>
+    <h1>Underneath a Large Leafy Tree</h1>
+    <p class="lede">Flamie's world: a picture book, free games to play, and pages to print and color.</p>
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <div class="service">
+      ${bk && bk.cover ? `<img src="${rel(page, bk.cover)}" alt="Cover of Underneath a Large Leafy Tree" width="900" height="900" style="width:min(320px,100%);height:auto;border-radius:6px;margin-bottom:18px;box-shadow:0 2px 14px rgba(42,23,54,.15)">` : ""}
+      <div class="service-head"><h2>The book</h2><span class="price">${esc(bk ? (bk.buyUrl ? "Available now" : bk.status) : "Coming soon")}</span></div>
+      <p class="small">Picture book · Written by Hallie Morrison · Illustrated by Crystal Ramos</p>
+      <p style="margin-top:8px">${esc(bk ? bk.blurb : "")}</p>
+      <div class="actions" style="margin-top:16px">${bk && bk.buyUrl
+        ? `<a class="btn" href="${bk.buyUrl}">${esc(bk.buyLabel || "Buy the book")}</a>`
+        : `<a class="btn" href="${cfg.bookLaunchSignup}">Get notified when it's out</a>`}</div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>Flamie's Leafy Games</h2>
+    <p>Free, gentle learning games for ages 2 to 6. No ads, no sign-up. They work on a phone or tablet.</p>
+    <div class="picks">${games.map(([href, name, skill]) => `
+      <a class="pick" href="${rel(page, "games/" + href)}">
+        <span class="pick-name">${esc(name)}</span>
+        <span class="pick-why">${esc(skill)}</span>
+        <span class="pick-foot"><span class="pick-price">Free</span><span class="pick-go">Play</span></span>
+      </a>`).join("")}</div>
+    <p style="margin-top:18px"><a href="${rel(page, "games/")}">See all of Flamie's games</a></p>
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>Printable pages and more</h2>
+    <p>Coloring pages, activity sheets, and a Flamie matching card game are on the way. Join the list and I'll tell you when they're ready.</p>
+    <div class="actions" style="margin-top:16px"><a class="btn ghost" href="${cfg.bookLaunchSignup}">Tell me when they're ready</a></div>
   </div>
 </section>`,
   }));
@@ -1166,7 +1230,7 @@ write("404.html", layout({ canonicalPage: "404.html",
   if (e) fs.writeFileSync(path.join(OUT, "latest-episode.json"), JSON.stringify({ slug: e.slug, title: e.title, date: e.date, desc: e.desc, question: e.reflect || "", url: `${cfg.siteUrl}/${epPage(e)}` }, null, 2));
 }
 
-const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
+const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "leafy-tree/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${cfg.siteUrl}/${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
