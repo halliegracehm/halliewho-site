@@ -53,6 +53,7 @@ card("talk-with-hallie/", "Talk with Hallie", "Sometimes you just need someone t
 card("work-with-me/", "Work with me", "Get out of your head and into your mind.", "Walks, check-ins, conversations, and a free habit program");
 card("set-it-up/", "Free 30-day program", "Set it up.", "One habit, started small, kept going.");
 card("guides/", "Free guides", "Free guides for creators and small shops", "Simple ways to save time and grow your list");
+card("my-inner-mind/", "My Inner Mind app", "My Inner Mind", "Journal, breathe, and feel less alone. On your phone or online.");
 card("leafy-tree/", "Underneath a Large Leafy Tree", "Flamie's world", "The picture book, free games, and printable pages for little ones");
 card("books/", "Books", "Books by Hallie Who", "The Set It Down planner, a picture book, and a memoir on the way");
 for (const q of QUIZ) card(q.page, "Free quiz", q.title, q.sub);
@@ -81,6 +82,7 @@ const NAV = [
   ["blog/", "Blog"],
   ["books/", "Books"],
   ["leafy-tree/", "Leafy Tree"],
+  ["my-inner-mind/", "The app"],
   ["talk-with-hallie/", "Talk with me"],
   ["work-with-me/", "Work with me"],
 ];
@@ -132,7 +134,7 @@ ${body}
   <p>${esc(cfg.tagline)}</p>
   <nav class="nav" aria-label="Footer">
     ${nav}
-    <a href="${or(cfg.appStoreUrl)}">My Inner Mind app</a>
+    <a href="${r("my-inner-mind/")}">My Inner Mind app</a>
     <a href="${or(cfg.podcastUrl)}">My Inner Mind podcast</a>
     ${cfg.instagramUrl ? `<a href="${cfg.instagramUrl}">Instagram</a>` : ""}
     ${cfg.podcastInstagramUrl ? `<a href="${cfg.podcastInstagramUrl}">Podcast Instagram</a>` : ""}
@@ -587,6 +589,70 @@ for (const p of PATTERNS) {
     <h2>Printable pages and more</h2>
     <p>Coloring pages, activity sheets, and a Flamie matching card game are on the way. Join the list and I'll tell you when they're ready.</p>
     <div class="actions" style="margin-top:16px"><a class="btn ghost" href="${cfg.bookLaunchSignup}">Tell me when they're ready</a></div>
+  </div>
+</section>`,
+  }));
+}
+
+
+// My Inner Mind app
+{
+  const page = "my-inner-mind/";
+  const features = [
+    ["Daily journaling", "Write with mood tracking and tags. Your journal is private, and you can export it for free anytime."],
+    ["The Confession Booth", "Say the thing you've never said out loud. Post anonymously, get kind replies, and tap \"Me too\" when someone's words feel like yours."],
+    ["Free community rooms", "Healing & Growth, Goals & Career, and Parenthood. Share with your name or stay anonymous."],
+    ["The Nest", "Your calm corner: a daily affirmation, breathwork, guided meditations, and ambient sounds."],
+    ["Your journey", "Streaks, mood charts, badges, a growth tree, and monthly recaps that show how far you've come."],
+    ["Challenges", "Free, kind challenges like Joy Bingo and the Set It Down Walk."],
+    ["Letters to Future Me", "Write a letter today, seal it, and open it in 30, 60, or 365 days."],
+    ["Ask Hallie", "Send me a note anytime. Share your story, and I may read it anonymously on the podcast."],
+  ];
+  const buttons = `<div class="actions" style="margin-top:18px"><a class="btn" href="${or(cfg.appStoreUrl)}">Download on the App Store</a><a class="btn ghost" href="${cfg.webAppUrl}">Use it online</a></div>`;
+  write(page, layout({
+    page,
+    title: "My Inner Mind: A Journaling and Wellness App by Hallie Who",
+    description: "My Inner Mind is a gentle place to journal, breathe, and feel less alone. Download it on the App Store or use it online in your browser.",
+    jsonld: [crumbs([["Home", ""], ["My Inner Mind app", page]]),
+      { "@context": "https://schema.org", "@type": "MobileApplication", name: "My Inner Mind", operatingSystem: "iOS, Web", applicationCategory: "HealthApplication", url: cfg.siteUrl + "/" + page, downloadUrl: cfg.appStoreUrl, author: { "@type": "Person", name: "Hallie Morrison" } }],
+    body: `
+<section class="first">
+  <div class="measure">
+    <p class="kicker">The My Inner Mind app</p>
+    <h1>A gentle place to journal, breathe, and feel less alone.</h1>
+    <p class="lede">Write what's on your mind, find calm in a few quiet minutes, and connect with people who get it. Free to start.</p>
+    ${buttons}
+    <p class="small" style="margin-top:12px">On iPhone? Download the app. On a computer, Android, or anything else, use it online in your browser with the same account.</p>
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>What's inside</h2>
+    ${features.map(([h, p]) => `
+    <div class="service">
+      <div class="service-head"><h3>${esc(h)}</h3></div>
+      <p style="margin-top:6px">${esc(p)}</p>
+    </div>`).join("")}
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>Memberships</h2>
+    <div class="service">
+      <div class="service-head"><h3>Community</h3><span class="price">$6.99 a month</span></div>
+      <p style="margin-top:6px">For growing on your own. Unlimited journaling, daily messages on the topics you choose, and Warm Reflections on your entries.</p>
+    </div>
+    <div class="service">
+      <div class="service-head"><h3>Off the Record</h3><span class="price">$12.99 a month</span></div>
+      <p style="margin-top:6px">For growing with me. Everything in Community, plus voice notes from me, unlimited Warm Reflections, the Off the Record room, and the chance to request to be a guest on the podcast.</p>
+    </div>
+    <p class="small" style="margin-top:14px">Memberships are available in the iPhone app for now. Everything else is free to try online.</p>
+  </div>
+</section>
+<section>
+  <div class="measure">
+    <h2>Come inside.</h2>
+    ${buttons}
   </div>
 </section>`,
   }));
@@ -1230,7 +1296,7 @@ write("404.html", layout({ canonicalPage: "404.html",
   if (e) fs.writeFileSync(path.join(OUT, "latest-episode.json"), JSON.stringify({ slug: e.slug, title: e.title, date: e.date, desc: e.desc, question: e.reflect || "", url: `${cfg.siteUrl}/${epPage(e)}` }, null, 2));
 }
 
-const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "leafy-tree/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
+const pages = ["", "find-your-pattern/", "patterns/", "shop/", "journal/", "podcast/", ...EPISODES.map(epPage), "blog/", ...LIVE_POSTS.map(postPage), "books/", "leafy-tree/", "my-inner-mind/", "games/", "walk-with-me/", "set-it-up/", "talk-with-hallie/", "work-with-me/", "guides/", ...GUIDES.map((g) => `guides/${g.slug}/`), "support/", "terms-of-use/", "privacy-policy/", ...QUIZ.map((q) => q.page), ...PATTERNS.map((p) => p.page)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${cfg.siteUrl}/${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
