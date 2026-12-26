@@ -624,6 +624,11 @@ for (const p of PATTERNS) {
     ${buttons}
     <p class="small" style="margin-top:12px">On iPhone? Download the app. On a computer, Android, or anything else, use it online in your browser with the same account.</p>
   </div>
+  <div class="app-shots" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px, calc((100% - 680px) / 2)) 8px;-webkit-overflow-scrolling:touch">${[
+    ["app-today", "The Today screen with daily messages, a voice note from Hallie, and the newest podcast episode"],
+    ["app-booth", "The Confession Booth, with anonymous posts, kind reactions, and Report and Block buttons"],
+    ["app-challenges", "Free challenges like Joy Bingo and the Set It Down Walk"],
+  ].map(([f, alt]) => `<img src="${rel(page, "assets/" + f + ".jpg")}" alt="${esc(alt)}" width="600" height="1301" loading="lazy" style="flex:0 0 auto;width:min(240px,62vw);height:auto;border-radius:18px;scroll-snap-align:center;box-shadow:0 2px 14px rgba(42,23,54,.15)">`).join("")}</div>
 </section>
 <section>
   <div class="measure">
