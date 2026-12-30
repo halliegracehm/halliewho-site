@@ -599,11 +599,11 @@ for (const p of PATTERNS) {
 {
   const page = "my-inner-mind/";
   const features = [
-    ["Daily journaling", "Write with mood tracking and tags. Your journal is private, and you can export it for free anytime."],
+    ["Daily Journaling", "Write with mood tracking and tags. Your journal is private, and you can export it for free anytime."],
     ["The Confession Booth", "Say the thing you've never said out loud. Post anonymously, get kind replies, and tap \"Me too\" when someone's words feel like yours."],
-    ["Free community rooms", "Healing & Growth, Goals & Career, and Parenthood. Share with your name or stay anonymous."],
+    ["Free Community Rooms", "Healing & Growth, Goals & Career, and Parenthood. Share with your name or stay anonymous."],
     ["The Nest", "Your calm corner: a daily affirmation, breathwork, guided meditations, and ambient sounds."],
-    ["Your journey", "Streaks, mood charts, badges, a growth tree, and monthly recaps that show how far you've come."],
+    ["Your Journey", "Streaks, mood charts, badges, a growth tree, and monthly recaps that show how far you've come."],
     ["Challenges", "Free, kind challenges like Joy Bingo and the Set It Down Walk."],
     ["Letters to Future Me", "Write a letter today, seal it, and open it in 30, 60, or 365 days."],
     ["Ask Hallie", "Send me a note anytime. Share your story, and I may read it anonymously on the podcast."],
@@ -632,7 +632,7 @@ for (const p of PATTERNS) {
 </section>
 <section>
   <div class="measure">
-    <h2>What's inside</h2>
+    <h2>What's Inside</h2>
     ${features.map(([h, p]) => `
     <div class="service">
       <div class="service-head"><h3>${esc(h)}</h3></div>
