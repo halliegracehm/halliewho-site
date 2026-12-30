@@ -40,7 +40,7 @@
   .game.wide .art { width: 42%; height: auto; min-height: 120px; flex: none; }
   .game.wide .txt { align-self: center; }
   .a1 { background: #FFE9A8; } .a2 { background: #FFD7B5; } .a3 { background: #D8EFC0; }
-  .a4 { background: #CDEBF7; } .a5 { background: #F6D6DE; }
+  .a4 { background: #CDEBF7; } .a5 { background: #F6D6DE; } .a6 { background: linear-gradient(135deg, #DFF0FB, #EDE8F8 50%, #E2F5EC); }
   .tag { position: absolute; top: 8px; left: 8px; font-size: 12px; font-weight: 800; background: var(--berry); color: #fff; border-radius: 999px; padding: 3px 9px 2px; }
 
   .book { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
@@ -74,6 +74,10 @@
     <a class="game wide" href="shapes/">
       <div class="art a1" id="art-shapes"><span class="tag">English + Español</span></div>
       <div class="txt"><h2>Shape &amp; Color Match</h2><div class="skill">Shapes, colors and first Spanish words</div></div>
+    </a>
+    <a class="game wide" href="shape-match/">
+      <div class="art a6" id="art-hallie"><span class="tag">Hallie's original</span></div>
+      <div class="txt"><h2>Shape Match</h2><div class="skill">Drag and drop shapes and colors, in English or Spanish</div></div>
     </a>
     <a class="game" href="leaves/">
       <div class="art a2" id="art-leaves"></div>
@@ -119,6 +123,7 @@
   const { ART, shape } = Kit;
   const set = (id, html) => document.getElementById(id).insertAdjacentHTML("beforeend", html);
   set("art-shapes", shape("circle", "#C7364F") + shape("triangle", "#F7C531") + shape("star", "#8E6BC7") + shape("heart", "#E9839A"));
+  set("art-hallie", shape("circle", "#7B3FA0") + shape("square", "#F47920") + shape("oval", "#6DB33F") + shape("star", "#E6B800"));
   set("art-leaves", ART.maple("#C7364F") + ART.leaf("#F08A24"));
   set("art-drop", shape("square", "#4E8F2A") + Kit.outline("square"));
   set("art-friends", ART.bunny() + ART.hedgehog());

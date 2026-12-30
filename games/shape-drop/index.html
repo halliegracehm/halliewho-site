@@ -12,7 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
 <style>
-  .board { display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 3), 1fr); margin-bottom: 16px; }
+  :root { --chrome: 480px; }
+  @media (max-width: 599px) and (max-height: 720px) { :root { --chrome: 375px; } .drop { padding: 10px; } .drop .board { margin-bottom: 8px; gap: 8px; } .drop .tray-label { display: none; } .drop .tray { padding: 8px 4px; gap: 6px; } .drop .tray .piece { width: 54px; height: 54px; padding: 5px; } }
+  @media (min-width: 900px) { :root { --chrome: 356px; } }
+  @media (min-width: 600px) and (max-height: 560px) {
+    :root { --chrome: 116px; }
+    .drop { display: flex; gap: 14px; align-items: center; justify-content: center; padding: 10px; }
+    .drop .board { margin: 0; flex: 1; } .drop .tray-label { display: none; }
+    .drop .tray { width: 150px; min-height: 0; padding: 10px 6px; gap: 8px; }
+    .drop .tray .piece { width: 62px; height: 62px; padding: 6px; }
+  }
+  .board { margin-left: auto; margin-right: auto; display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 3), 1fr); margin-bottom: 14px; }
   .slot {
     aspect-ratio: 1; border-radius: 18px; background: rgba(255,255,255,.55);
     display: flex; align-items: center; justify-content: center; padding: 12%; position: relative;
@@ -35,13 +45,13 @@
   .piece.dragging { z-index: 20; cursor: grabbing; box-shadow: 0 12px 18px rgba(91,53,35,.25); }
   .piece.selected { outline: 4px solid var(--berry); outline-offset: 2px; }
   .piece.back { transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
-  @media (max-width: 380px) { .piece { width: 76px; height: 76px; } }
+  @media (max-width: 420px) { .tray { gap: 10px; padding: 10px 6px; min-height: 0; } .tray .piece { width: 70px; height: 70px; } }
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap play">
   <div class="bar">
-    <a class="pill" href="../">&larr; Games</a>
+    <a class="pill home" href="../" aria-label="Back to games">&larr;<span> Games</span></a>
     <div class="title">Shape Drop</div>
     <button class="pill icon-btn" id="mute" type="button"></button>
     <span class="pill stars" id="stars" aria-label="Stars collected"></span>
@@ -58,7 +68,7 @@
     <div class="bubble" id="prompt">Drag each shape to its home!</div>
   </div>
 
-  <div class="panel"><div class="board" id="board"></div>
+  <div class="panel stage drop"><div class="board fit" id="board"></div>
     <div class="tray-label">Shapes</div>
     <div class="tray" id="tray"></div>
   </div>
@@ -76,7 +86,7 @@
     placed = 0; selected = null;
     const keys = shuffle(NAMES).slice(0, n);
     const colors = shuffle(COLORS);
-    board.style.setProperty("--cols", n === 4 ? 2 : 3);
+    board.style.setProperty("--cols", n === 4 ? 2 : 3); board.style.setProperty("--rows", n === 3 ? 1 : 2);
     board.innerHTML = ""; tray.innerHTML = "";
     keys.forEach((k) => {
       const s = document.createElement("button");

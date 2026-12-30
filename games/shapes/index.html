@@ -27,9 +27,9 @@
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap play">
   <div class="bar">
-    <a class="pill" href="../">&larr; Games</a>
+    <a class="pill home" href="../" aria-label="Back to games">&larr;<span> Games</span></a>
     <div class="title">Shape &amp; Color</div>
     <button class="pill icon-btn" id="mute" type="button"></button>
     <span class="pill stars" id="stars" aria-label="Stars collected"></span>
@@ -49,7 +49,7 @@
     <button class="say-again" id="again" type="button" aria-label="Hear it again"></button>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="grid stage fit" id="grid"></div>
   <p class="hint-text">Tap the one Flamie asks for.</p>
 </main>
 <script src="../kit.js"></script>
@@ -78,7 +78,7 @@
   function round() {
     locked = false;
     const n = howMany();
-    grid.style.setProperty("--cols", n === 4 ? 2 : 3);
+    grid.style.setProperty("--cols", n === 4 ? 2 : 3); grid.style.setProperty("--rows", n === 3 ? 1 : 2);
     const ask = mode === "es" ? pick(["shapes", "colors"]) : mode;
     const shapeKeys = Object.keys(SHAPES), colorKeys = Object.keys(COLORS);
     let items;
@@ -87,14 +87,14 @@
       answer = keys[0]; lastKey = answer;
       items = shuffle(keys).map((k) => ({ key: k, svg: shape(k, COLORS[pick(colorKeys)][0]) }));
       const [en, es] = SHAPES[answer];
-      if (mode === "es") { setPrompt(`¿Dónde está ${es}?`, `Find the ${en}`); spoken = [`¿Dónde está ${es}?`, "es-ES"]; }
+      if (mode === "es") { setPrompt(`¿Dónde está ${es}?`, `Find the ${en}`); spoken = [`¿Dónde está ${es}?`, "es-MX"]; }
       else { setPrompt(`Find the ${en}!`); spoken = [`Find the ${en}!`, "en-US"]; }
     } else {
       const keys = shuffle(colorKeys.filter((k) => k !== lastKey)).slice(0, n);
       answer = keys[0]; lastKey = answer;
       items = shuffle(keys).map((k) => ({ key: k, svg: shape(pick(shapeKeys), COLORS[k][0]) }));
       const [, en, es] = COLORS[answer];
-      if (mode === "es") { setPrompt(`Busca algo ${es}`, `Find something ${en}`); spoken = [`Busca algo ${es}`, "es-ES"]; }
+      if (mode === "es") { setPrompt(`Busca algo ${es}`, `Find something ${en}`); spoken = [`Busca algo ${es}`, "es-MX"]; }
       else { setPrompt(`Find something ${en}!`); spoken = [`Find something ${en}!`, "en-US"]; }
     }
     grid.innerHTML = "";
@@ -118,7 +118,7 @@
       locked = true; score++;
       btn.classList.add("right", "bounce"); play("good"); setProgress(score);
       if (score >= GOAL) {
-        setTimeout(() => Kit.win({ title: mode === "es" ? "¡Muy bien!" : "You did it!", text: `You found all ${GOAL}. Flamie is so proud of you!`, again: restart }), 600);
+        setTimeout(() => Kit.win({ title: mode === "es" ? "¡Muy bien!" : "You did it!", text: `You found all ${GOAL}. Flamie is so proud of you!`, again: restart, lang: mode === "es" ? "es-MX" : "en-US" }), 600);
       } else setTimeout(round, 900);
     } else {
       play("bad"); btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle", "nope");

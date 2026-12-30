@@ -78,17 +78,35 @@
   }
 
   // ---------- Voice, so little ones who can't read yet can play ----------
+  // Phones and computers come with a long list of voices, and some are joke or robot voices.
+  // Pick the most natural one that's there, and never one of the silly ones.
+  const SILLY = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|princess|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak|eloquence/i;
+  const NICE = {
+    en: [/\b(ava|zoe|allison|samantha|susan|joelle|evan|nathan)\b/i, /(aria|jenny|ana|michelle).*natural/i, /google us english/i, /natural|neural/i, /zira/i],
+    es: [/\b(paulina|angelica|m[oó]nica|marisol)\b/i, /(dalia|elvira|paloma).*natural/i, /google espa[nñ]ol/i, /natural|neural/i, /sabina|helena/i],
+  };
+  function bestVoice(lang) {
+    const two = lang.slice(0, 2).toLowerCase();
+    const all = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith(two) && !SILLY.test(v.name));
+    const score = (v) => {
+      const n = NICE[two].findIndex((r) => r.test(v.name));
+      return (n < 0 ? 0 : 60 - n * 10) + (/premium/i.test(v.name + v.voiceURI) ? 9 : /enhanced/i.test(v.name + v.voiceURI) ? 6 : 0)
+        + (v.lang.replace("_", "-").toLowerCase() === lang.toLowerCase() ? 4 : 0) + (v.default ? 1 : 0);
+    };
+    return all.sort((a, b) => score(b) - score(a))[0];
+  }
   function say(text, lang = "en-US") {
     if (muted || !("speechSynthesis" in window)) return;
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang; u.rate = .9; u.pitch = 1.15;
-      const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
-      if (v) u.voice = v;
+      u.lang = lang; u.rate = .92; u.pitch = 1;
+      const v = bestVoice(lang);
+      if (v) { u.voice = v; u.lang = v.lang; }
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+  if ("speechSynthesis" in window) speechSynthesis.getVoices(); // starts the list loading
 
   // ---------- Stars collected across every game ----------
   function renderStars() {
@@ -127,7 +145,7 @@
     setTimeout(() => box.remove(), 3600);
   }
 
-  function win({ title = "You did it!", text = "", again }) {
+  function win({ title = "You did it!", text = "", again, lang }) {
     let w = document.getElementById("win");
     if (!w) {
       w = document.createElement("div");
@@ -138,7 +156,7 @@
       <div class="row"><button class="btn" id="play-again">Play again</button><a class="btn alt" href="../">More games</a></div></div>`;
     w.classList.add("show");
     play("win"); confetti(); addStar(3);
-    say(title);
+    say(title, lang);
     const b = w.querySelector("#play-again");
     b.focus();
     b.onclick = () => { w.classList.remove("show"); again && again(); };

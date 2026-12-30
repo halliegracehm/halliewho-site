@@ -539,6 +539,7 @@ for (const p of PATTERNS) {
   const bk = cfg.books.find((x) => x.title === "Underneath a Large Leafy Tree");
   const games = [
     ["shapes/", "Shape & Color Match", "Shapes, colors and first Spanish words"],
+    ["shape-match/", "Shape Match", "Drag and drop, in English or Spanish"],
     ["leaves/", "Catch the Falling Leaves", "Counting and quick taps"],
     ["shape-drop/", "Shape Drop", "Drag each shape home"],
     ["find-friends/", "Find Flamie's Friends", "Looking closely"],
