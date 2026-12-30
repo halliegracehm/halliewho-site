@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Match | Flamie's Leafy Games</title>
+<meta name="description" content="Hallie's original shape matching game. Drag and drop shapes and colors, in English or Spanish. Free, with no ads.">
+<meta name="theme-color" content="#E4ECFA">
+<link rel="icon" href="../flamie.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Hallie's original soft blue, lavender and mint look */
+  :root { --bark: #3a3560; --bark-soft: #6a5a8a; --ink: #3a3560; --cream: #fff; --berry: #8A4FB0; --shadow: 0 4px 14px rgba(120,100,200,.16); --chrome: 268px; }
+  body { background: #ede8f8; }
+  body::before { background:
+    radial-gradient(circle at 0 0, rgba(184,217,245,.8), transparent 40%), radial-gradient(circle at 100% 100%, rgba(184,240,212,.8), transparent 42%),
+    linear-gradient(135deg, #dff0fb 0%, #ede8f8 45%, #e2f5ec 100%); }
+  .drift { display: none; }
+  .title span { color: #8A4FB0; }
+  .chip[aria-pressed="true"] { background: linear-gradient(135deg, #8A4FB0, #5474C2); color: #fff; }
+  .scorebar { display: flex; justify-content: space-around; background: rgba(255,255,255,.8); border-radius: 18px; padding: 8px 12px 4px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .scorebar div { text-align: center; font-size: 13px; font-weight: 800; color: var(--bark-soft); line-height: 1.2; }
+  .scorebar b { display: block; font-family: var(--head); font-size: 22px; line-height: 1; color: var(--bark); }
+
+  .stage { display: flex; flex-direction: column; gap: 12px; height: clamp(290px, calc(var(--vh) - var(--chrome)), 680px); }
+  .board, .tray { display: grid; min-height: 0; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+  .board { flex: var(--br) 1 0; }
+  .tray { flex: calc(var(--tr) * .9) 1 0; background: rgba(255,255,255,.8); border-radius: 22px; padding: 10px; box-shadow: var(--shadow); }
+  .target, .piece { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 18px; }
+  .target { background: rgba(255,255,255,.7); border: 3px dashed #B9A5DE; transition: background .2s, transform .2s; }
+  .target.over { border-color: #8A4FB0; background: #EADCF8; transform: scale(1.03); }
+  .target.right { border: 3px solid #4F9A2B; background: #E2F6E4; }
+  .target svg, .piece svg { flex: 1 1 0; min-height: 0; width: 100%; max-width: 110px; max-height: 110px; pointer-events: none; }
+  .name { flex: none; font-size: 14px; font-weight: 800; line-height: 1.1; color: var(--bark-soft); pointer-events: none; }
+  .target.right .name { color: #2F6E12; }
+  .piece { background: #fff; box-shadow: var(--shadow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+  .piece.dragging { z-index: 20; cursor: grabbing; box-shadow: 0 12px 24px rgba(58,53,96,.28); }
+  .piece.selected { outline: 4px solid #8A4FB0; outline-offset: 1px; }
+  .piece.back { transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+  .piece.placed { visibility: hidden; }
+  .piece.hint { animation: bounce .5s ease 3; outline: 4px solid #E6B800; }
+  .hint-btn { align-self: center; justify-self: center; margin-top: 12px; }
+  @media (max-width: 350px) { .name { font-size: 11px; } .board, .tray { gap: 6px; } }
+  @media (min-width: 900px), (min-width: 600px) and (max-height: 560px) { :root { --chrome: 100px; } }
+  @media (min-width: 600px) and (max-height: 560px) {
+    :root { --chrome: 76px; }
+    .stage { flex-direction: row; height: max(230px, calc(var(--vh) - var(--chrome))); }
+    .board, .tray { flex: 1 1 0; }
+    .tray { grid-template-columns: repeat(var(--tc), minmax(0, 1fr)); }
+    .name { font-size: 11px; }
+    .hint-btn { margin-top: 0; }
+  }
+  @media (max-width: 599px), (min-width: 561px) and (min-height: 561px) { .tray { grid-template-columns: repeat(var(--pc), minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap play">
+  <div class="bar">
+    <a class="pill home" href="../" aria-label="Back to games">&larr;<span> Games</span></a>
+    <h1 class="title">Shape <span>Match</span></h1>
+    <button class="pill icon-btn" id="mute" type="button"></button>
+    <span class="pill stars" id="stars" aria-label="Stars collected"></span>
+  </div>
+
+  <div class="choices" role="group" aria-label="Pick a mode">
+    <button class="chip" data-mode="shapes" aria-pressed="true">Shapes</button>
+    <button class="chip" data-mode="colors" aria-pressed="false">Colors</button>
+    <button class="chip" data-mode="es" aria-pressed="false">Español</button>
+  </div>
+
+  <div class="scorebar">
+    <div><b id="score">0</b>Score</div><div><b id="streak">0</b>In a row</div><div><b id="level">1</b>Level</div>
+  </div>
+
+  <div class="stage">
+    <div class="board" id="board" aria-label="Matching board"></div>
+    <div class="tray" id="tray" aria-label="Pieces"></div>
+  </div>
+  <button class="pill hint-btn" id="hint" type="button">Give me a hint</button>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+<script src="../kit.js"></script>
+<script>
+  const { play, say, shuffle } = Kit;
+  // Shapes, colors and Spanish words from Hallie's original game
+  const SHAPES = {
+    circle: ["Circle", "Círculo", "#7B3FA0"], square: ["Square", "Cuadrado", "#F47920"], triangle: ["Triangle", "Triángulo", "#E8315B"],
+    rectangle: ["Rectangle", "Rectángulo", "#4A90D9"], oval: ["Oval", "Óvalo", "#6DB33F"], star: ["Star", "Estrella", "#E6B800"],
+    hexagon: ["Hexagon", "Hexágono", "#E6B800"], pentagon: ["Pentagon", "Pentágono", "#E8272A"], octagon: ["Octagon", "Octágono", "#4CAF50"],
+  };
+  const COLORS = {
+    red: ["Red", "Rojo", "#E8272A"], orange: ["Orange", "Naranja", "#F47920"], yellow: ["Yellow", "Amarillo", "#E6B800"],
+    green: ["Green", "Verde", "#4CAF50"], blue: ["Blue", "Azul", "#4A90D9"], purple: ["Purple", "Morado", "#7B3FA0"],
+  };
+  const S = Object.keys(SHAPES), S6 = ["circle", "square", "triangle", "oval", "rectangle", "star"], C = Object.keys(COLORS);
+  const LEVELS = {
+    shapes: [S.slice(0, 3), S6, S],
+    colors: [C.slice(0, 3), C],
+    es: [S.slice(0, 3), C.slice(0, 3), S6, C, S],
+  };
+
+  const poly = (n, turn) => Array.from({ length: n }, (_, i) => { const a = turn + i * 2 * Math.PI / n; return `${(50 + 43 * Math.cos(a)).toFixed(1)},${(50 + 43 * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 20 : 45; return `${(50 + r * Math.cos(a)).toFixed(1)},${(52 + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  const BODY = {
+    circle: '<circle cx="50" cy="50" r="42"', square: '<rect x="10" y="10" width="80" height="80" rx="7"', triangle: '<polygon points="50,9 93,89 7,89"',
+    rectangle: '<rect x="5" y="24" width="90" height="52" rx="7"', oval: '<ellipse cx="50" cy="50" rx="45" ry="28"', star: `<polygon points="${star}"`,
+    hexagon: `<polygon points="${poly(6, 0)}"`, pentagon: `<polygon points="${poly(5, -Math.PI / 2)}"`, octagon: `<polygon points="${poly(8, Math.PI / 8)}"`,
+  };
+  const isColor = (k) => k in COLORS;
+  const info = (k) => SHAPES[k] || COLORS[k];
+  function draw(k, filled) {
+    const body = isColor(k) ? '<rect x="10" y="10" width="80" height="80" rx="20"' : BODY[k];
+    const paint = filled ? `fill="${info(k)[2]}" stroke="#3a3560" stroke-width="4"` : isColor(k)
+      ? `fill="${info(k)[2]}" fill-opacity=".3" stroke="${info(k)[2]}" stroke-width="4" stroke-dasharray="9 7"`
+      : 'fill="rgba(180,160,220,.22)" stroke="#6a5a8a" stroke-width="4"';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${body} ${paint} stroke-linejoin="round"/></svg>`;
+  }
+
+  const $ = (id) => document.getElementById(id), board = $("board"), tray = $("tray");
+  let mode = "shapes", level = 0, score = 0, streak = 0, placed = 0, keys = [], selected = null;
+  const word = (k) => info(k)[mode === "es" ? 1 : 0];
+  const speak = (k) => say(word(k), mode === "es" ? "es-MX" : "en-US");
+  function show() { $("score").textContent = score; $("streak").textContent = streak; $("level").textContent = level + 1; }
+
+  function build() {
+    keys = LEVELS[mode][level]; placed = 0; selected = null;
+    const n = keys.length, stage = board.parentNode, pc = n === 9 ? 5 : 3;
+    stage.style.setProperty("--c", 3); stage.style.setProperty("--pc", pc); stage.style.setProperty("--tc", n === 3 ? 1 : n === 6 ? 2 : 3);
+    stage.style.setProperty("--br", n / 3); stage.style.setProperty("--tr", Math.ceil(n / pc));
+    board.innerHTML = ""; tray.innerHTML = "";
+    keys.forEach((k) => {
+      const t = document.createElement("button");
+      t.type = "button"; t.className = "target"; t.dataset.key = k;
+      t.innerHTML = `${draw(k, false)}<span class="name">${word(k)}</span>`;
+      t.setAttribute("aria-label", `${word(k)} spot`);
+      t.onclick = () => { if (selected) drop(selected, t); };
+      board.appendChild(t);
+    });
+    shuffle(keys).forEach((k) => {
+      const p = document.createElement("div");
+      p.className = "piece"; p.dataset.key = k; p.tabIndex = 0;
+      p.setAttribute("role", "button"); p.setAttribute("aria-label", word(k));
+      p.innerHTML = `${draw(k, true)}<span class="name">${word(k)}</span>`;
+      drag(p); tray.appendChild(p);
+    });
+    show();
+  }
+
+  const targetAt = (x, y) => [...board.children].find((t) => { const r = t.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+  function drag(p) {
+    let sx, sy, moved, over;
+    p.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch (x) {}
+      sx = e.clientX; sy = e.clientY; moved = false; over = null;
+      p.classList.remove("back", "hint"); p.classList.add("dragging");
+    });
+    p.addEventListener("pointermove", (e) => {
+      if (!p.classList.contains("dragging")) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+      p.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+      const t = targetAt(e.clientX, e.clientY);
+      if (over && over !== t) over.classList.remove("over");
+      if (t && !t.classList.contains("right")) t.classList.add("over");
+      over = t;
+    });
+    const end = (e) => {
+      if (!p.classList.contains("dragging")) return;
+      p.classList.remove("dragging"); if (over) over.classList.remove("over");
+      if (e.type === "pointercancel") return home(p);
+      if (!moved) { p.style.transform = ""; return pickUp(p); }
+      const t = targetAt(e.clientX, e.clientY);
+      t ? drop(p, t) : home(p);
+    };
+    p.addEventListener("pointerup", end); p.addEventListener("pointercancel", end);
+    p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickUp(p); } });
+  }
+  function home(p) { p.classList.add("back"); p.style.transform = ""; }
+  function pickUp(p) {
+    if (selected) selected.classList.remove("selected");
+    selected = selected === p ? null : p;
+    if (selected) { p.classList.add("selected"); play("pop"); speak(p.dataset.key); }
+  }
+
+  function drop(p, t) {
+    const k = p.dataset.key;
+    if (t.classList.contains("right")) return home(p);
+    if (t.dataset.key !== k) {
+      streak = 0; show(); play("bad"); home(p);
+      t.classList.remove("wiggle"); void t.offsetWidth; t.classList.add("wiggle");
+      return;
+    }
+    p.classList.remove("selected"); selected = null; p.style.transform = ""; p.classList.add("placed"); p.tabIndex = -1;
+    t.classList.add("right"); t.innerHTML = `${draw(k, true)}<span class="name">${word(k)}</span>`;
+    streak++; score += 10 + streak; placed++; show(); play("good"); speak(k); $("live").textContent = `${word(k)}, matched`;
+    if (placed < keys.length) return;
+    const last = level === LEVELS[mode].length - 1, es = mode === "es";
+    setTimeout(() => {
+      Kit.win({
+        title: es ? "¡Muy bien!" : last ? "Superstar!" : "Amazing!", lang: es ? "es-MX" : "en-US",
+        text: last ? `You finished every level with ${score} points!` : `Level ${level + 1} done. You have ${score} points!`,
+        again: () => { if (last) { level = 0; score = 0; streak = 0; } else level++; build(); },
+      });
+      $("play-again").textContent = last ? "Play again" : "Next level";
+    }, 900);
+  }
+
+  $("hint").onclick = () => {
+    const p = shuffle([...tray.children].filter((x) => !x.classList.contains("placed")))[0];
+    if (!p) return;
+    const t = [...board.children].find((x) => x.dataset.key === p.dataset.key);
+    p.classList.add("hint"); t.classList.add("over"); speak(p.dataset.key);
+    setTimeout(() => { p.classList.remove("hint"); t.classList.remove("over"); }, 1600);
+  };
+  document.querySelectorAll(".chip").forEach((c) => c.onclick = () => {
+    document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
+    mode = c.dataset.mode; level = 0; score = 0; streak = 0; build();
+  });
+  build();
+</script>
+</body>
+</html>
