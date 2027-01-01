@@ -86,12 +86,12 @@
     var wrap = el("div", { class: "gate" });
     var h = el("h2", { tabindex: "-1" }, "Your result is ready.");
     wrap.appendChild(h);
-    wrap.appendChild(el("p", { class: "lede" }, "Enter your email to see it. You'll also get honest notes from me now and then. Unsubscribe anytime."));
+    wrap.appendChild(el("p", { class: "lede" }, "Want my notes too? I send honest thoughts, journal prompts, and new podcast episodes now and then. Unsubscribe anytime."));
     var form = el("form", { novalidate: "" });
     var field = el("div", { class: "field" });
     var label = el("label", { for: "email", class: "small", style: "position:absolute;left:-9999px" }, "Email address");
     var input = el("input", { id: "email", type: "email", autocomplete: "email", placeholder: "you@email.com", required: "" });
-    var btn = el("button", { type: "submit", class: "btn" }, "Show my result");
+    var btn = el("button", { type: "submit", class: "btn" }, "Sign me up + show my result");
     field.appendChild(label); field.appendChild(input); field.appendChild(btn);
     var err = el("p", { class: "err", role: "alert" });
     form.appendChild(field); form.appendChild(err);
@@ -105,7 +105,10 @@
       renderResult(key);
     });
     wrap.appendChild(form);
-    var back = el("button", { type: "button", class: "linkbtn", style: "margin-top:18px" }, "Back to the last question");
+    var skip = el("button", { type: "button", class: "linkbtn skip" }, "No thanks, just show my result");
+    skip.addEventListener("click", function () { renderResult(score()); });
+    wrap.appendChild(skip);
+    var back = el("button", { type: "button", class: "linkbtn small", style: "display:block;margin-top:14px" }, "Back to the last question");
     back.addEventListener("click", function () { cur = data.qs.length - 1; renderQuestion(); });
     wrap.appendChild(back);
     root.appendChild(wrap);
