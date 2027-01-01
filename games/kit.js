@@ -30,20 +30,27 @@
     mute: () => svg(`<path d="M14 38h16l22-18v60L30 62H14Z" fill="#5B3523"/><path d="M64 38l24 24M88 38 64 62" fill="none" stroke="#5B3523" stroke-width="7" stroke-linecap="round"/>`),
   };
 
-  // Shapes for the shape games
+  // Shapes for the shape games, drawn like Hallie's printed sheets: flat color, bold black outline, block-letter name
   const SHAPES = {
-    circle: (f, s) => `<circle cx="50" cy="50" r="38" ${f} ${s}/>`,
-    square: (f, s) => `<rect x="14" y="14" width="72" height="72" rx="6" ${f} ${s}/>`,
-    triangle: (f, s) => `<path d="M50 10 90 84H10Z" ${f} ${s}/>`,
-    star: (f, s) => `<path d="M50 6l13 28 30 3-23 20 7 30-27-16-27 16 7-30L7 37l30-3z" ${f} ${s}/>`,
-    heart: (f, s) => `<path d="M50 88C20 66 6 50 6 32 6 18 18 8 30 8c9 0 16 5 20 13 4-8 11-13 20-13 12 0 24 10 24 24 0 18-14 34-44 56Z" ${f} ${s}/>`,
-    rectangle: (f, s) => `<rect x="6" y="26" width="88" height="48" rx="6" ${f} ${s}/>`,
-    oval: (f, s) => `<ellipse cx="50" cy="50" rx="44" ry="28" ${f} ${s}/>`,
-    diamond: (f, s) => `<path d="M50 6 88 50 50 94 12 50Z" ${f} ${s}/>`,
+    circle: (f, s) => `<circle cx="50" cy="50" r="40" ${f} ${s}/>`,
+    square: (f, s) => `<rect x="13" y="13" width="74" height="74" ${f} ${s}/>`,
+    triangle: (f, s) => `<path d="M50 12 92 85H8Z" ${f} ${s}/>`,
+    star: (f, s) => `<path d="M50 7 61.5 38.2 94.7 39.5 68.5 60 77.6 92 50 73.5 22.4 92 31.5 60 5.3 39.5 38.5 38.2Z" ${f} ${s}/>`,
+    heart: (f, s) => `<path d="M50 90C20 66 7 50 7 33 7 19 18 10 30 10c9 0 16 5 20 13 4-8 11-13 20-13 12 0 23 9 23 23 0 17-13 33-43 57Z" ${f} ${s}/>`,
+    rectangle: (f, s) => `<rect x="5" y="27" width="90" height="46" ${f} ${s}/>`,
+    oval: (f, s) => `<ellipse cx="50" cy="50" rx="45" ry="28" ${f} ${s}/>`,
+    diamond: (f, s) => `<path d="M50 6 86 50 50 94 14 50Z" ${f} ${s}/>`,
     hexagon: (f, s) => `<path d="M28 12h44l22 38-22 38H28L6 50Z" ${f} ${s}/>`,
+    pentagon: (f, s) => `<path d="M50 8 93.7 39.8 77 91.2H23L6.3 39.8Z" ${f} ${s}/>`,
+    octagon: (f, s) => `<path d="M32.8 8.4H67.2L91.6 32.8V67.2L67.2 91.6H32.8L8.4 67.2V32.8Z" ${f} ${s}/>`,
   };
-  const shape = (name, color) => svg(SHAPES[name](`fill="${color}"`, S));
-  const outline = (name) => svg(SHAPES[name](`fill="rgba(91,53,35,.08)"`, `stroke="#8A5A3F" stroke-width="3.5" stroke-dasharray="8 7" stroke-linejoin="round"`));
+  const LINE = 'stroke="#111" stroke-width="5" stroke-linejoin="miter"';
+  // Where the name is printed: [x, y, anchor]
+  const NAME_AT = { square: [82, 82, "end"], triangle: [79, 80, "end"], rectangle: [90, 68, "end"], circle: [50, 80, "middle"], star: [50, 61, "middle"], heart: [50, 50, "middle"],
+    oval: [50, 72, "middle"], diamond: [50, 54, "middle"], hexagon: [50, 83, "middle"], pentagon: [50, 86, "middle"], octagon: [50, 87, "middle"] };
+  const printed = (name, color) => { const [x, y, a] = NAME_AT[name]; return `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="500" font-size="11" fill="${color}">${name.toUpperCase()}</text>`; };
+  const shape = (name, color, named) => svg(SHAPES[name](`fill="${color}"`, LINE) + (named ? printed(name, color === "#F4EA2C" ? "#111" : "#fff") : ""));
+  const outline = (name, named) => svg(SHAPES[name]('fill="#fff"', LINE) + (named ? printed(name, "#111") : ""));
 
   // ---------- Storage that never breaks the page ----------
   const store = {

@@ -77,7 +77,7 @@
     </a>
     <a class="game wide" href="shape-match/">
       <div class="art a6" id="art-hallie"><span class="tag">Hallie's original</span></div>
-      <div class="txt"><h2>Shape Match</h2><div class="skill">Drag and drop shapes and colors, in English or Spanish</div></div>
+      <div class="txt"><h2>Shape Match</h2><div class="skill">Hallie's own matching sheets, in English or Spanish</div></div>
     </a>
     <a class="game" href="leaves/">
       <div class="art a2" id="art-leaves"></div>
@@ -122,10 +122,10 @@
 <script>
   const { ART, shape } = Kit;
   const set = (id, html) => document.getElementById(id).insertAdjacentHTML("beforeend", html);
-  set("art-shapes", shape("circle", "#C7364F") + shape("triangle", "#F7C531") + shape("star", "#8E6BC7") + shape("heart", "#E9839A"));
-  set("art-hallie", shape("circle", "#7B3FA0") + shape("square", "#F47920") + shape("oval", "#6DB33F") + shape("star", "#E6B800"));
+  set("art-shapes", shape("square", "#E8862E") + shape("triangle", "#45A9E0") + shape("heart", "#D4202A") + shape("star", "#F4EA2C"));
+  set("art-hallie", shape("pentagon", "#D4202A") + shape("circle", "#6C1F7F") + shape("octagon", "#86BE3C") + shape("star", "#F4EA2C"));
   set("art-leaves", ART.maple("#C7364F") + ART.leaf("#F08A24"));
-  set("art-drop", shape("square", "#4E8F2A") + Kit.outline("square"));
+  set("art-drop", shape("rectangle", "#45A9E0") + Kit.outline("rectangle"));
   set("art-friends", ART.bunny() + ART.hedgehog());
   set("art-match", ART.mushroom() + ART.acorn());
   document.querySelectorAll(".game:not(.wide) .art svg:first-of-type").forEach((s) => s.classList.add("big"));

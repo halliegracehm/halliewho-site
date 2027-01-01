@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shape Match | Flamie's Leafy Games</title>
-<meta name="description" content="Hallie's original shape matching game. Drag and drop shapes and colors, in English or Spanish. Free, with no ads.">
+<meta name="description" content="Hallie's original shape and color matching boards, now a game. Drag each piece to its spot, in English or Spanish. Free, with no ads.">
 <meta name="theme-color" content="#E4ECFA">
 <link rel="icon" href="../flamie.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
 <style>
-  /* Hallie's original soft blue, lavender and mint look */
-  :root { --bark: #3a3560; --bark-soft: #6a5a8a; --ink: #3a3560; --cream: #fff; --berry: #8A4FB0; --shadow: 0 4px 14px rgba(120,100,200,.16); --chrome: 268px; }
+  /* Hallie's laminated sheets on her soft blue, lavender and mint page */
+  :root { --bark: #3a3560; --bark-soft: #5d4f80; --ink: #3a3560; --cream: #fff; --berry: #8A4FB0; --shadow: 0 4px 14px rgba(120,100,200,.16); --chrome: 196px; }
   body { background: #ede8f8; }
   body::before { background:
     radial-gradient(circle at 0 0, rgba(184,217,245,.8), transparent 40%), radial-gradient(circle at 100% 100%, rgba(184,240,212,.8), transparent 42%),
@@ -21,39 +21,50 @@
   .drift { display: none; }
   .title span { color: #8A4FB0; }
   .chip[aria-pressed="true"] { background: linear-gradient(135deg, #8A4FB0, #5474C2); color: #fff; }
-  .scorebar { display: flex; justify-content: space-around; background: rgba(255,255,255,.8); border-radius: 18px; padding: 8px 12px 4px; margin-bottom: 12px; box-shadow: var(--shadow); }
-  .scorebar div { text-align: center; font-size: 13px; font-weight: 800; color: var(--bark-soft); line-height: 1.2; }
-  .scorebar b { display: block; font-family: var(--head); font-size: 22px; line-height: 1; color: var(--bark); }
 
-  .stage { display: flex; flex-direction: column; gap: 12px; height: clamp(290px, calc(var(--vh) - var(--chrome)), 680px); }
-  .board, .tray { display: grid; min-height: 0; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
-  .board { flex: var(--br) 1 0; }
-  .tray { flex: calc(var(--tr) * .9) 1 0; background: rgba(255,255,255,.8); border-radius: 22px; padding: 10px; box-shadow: var(--shadow); }
-  .target, .piece { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 18px; }
-  .target { background: rgba(255,255,255,.7); border: 3px dashed #B9A5DE; transition: background .2s, transform .2s; }
-  .target.over { border-color: #8A4FB0; background: #EADCF8; transform: scale(1.03); }
-  .target.right { border: 3px solid #4F9A2B; background: #E2F6E4; }
-  .target svg, .piece svg { flex: 1 1 0; min-height: 0; width: 100%; max-width: 110px; max-height: 110px; pointer-events: none; }
-  .name { flex: none; font-size: 14px; font-weight: 800; line-height: 1.1; color: var(--bark-soft); pointer-events: none; }
-  .target.right .name { color: #2F6E12; }
-  .piece { background: #fff; box-shadow: var(--shadow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
-  .piece.dragging { z-index: 20; cursor: grabbing; box-shadow: 0 12px 24px rgba(58,53,96,.28); }
-  .piece.selected { outline: 4px solid #8A4FB0; outline-offset: 1px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; height: clamp(330px, calc(var(--vh) - var(--chrome)), 860px); }
+  /* The sheet: white paper inside a clear laminate edge */
+  .sheet { flex: 1 1 0; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: center; container-type: size; }
+  .board { width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); background: #fff; border-radius: 10px; outline: 6px solid rgba(255,255,255,.5); box-shadow: 0 0 0 7px rgba(90,80,140,.16), 0 8px 20px rgba(90,80,140,.2); }
+  .tray { flex: none; width: 100%; height: var(--tray); display: grid; gap: 6px 8px; grid-template-columns: repeat(var(--tc), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); background: rgba(255,255,255,.6); border-radius: 20px; padding: 8px; }
+  :root { --tray: clamp(122px, 25vh, 210px); }
+
+  .target { cursor: pointer; outline: none; }
+  .target .glow { opacity: 0; transition: opacity .15s; }
+  .target.over .glow, .target:focus-visible .glow { opacity: 1; }
+  .target .put { transform-box: fill-box; transform-origin: center; animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
+  .target.wiggle { animation: wiggle .35s ease 2; }
+  text { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 500; letter-spacing: .3px; }
+
+  .piece { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; border-radius: 14px; }
+  .piece svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(50,40,90,.28)); }
+  .piece.dragging { z-index: 20; cursor: grabbing; }
+  .piece.dragging svg { filter: drop-shadow(0 10px 10px rgba(50,40,90,.35)); }
+  .piece.selected { outline: 4px solid #8A4FB0; background: #fff; }
   .piece.back { transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
   .piece.placed { visibility: hidden; }
   .piece.hint { animation: bounce .5s ease 3; outline: 4px solid #E6B800; }
-  .hint-btn { align-self: center; justify-self: center; margin-top: 12px; }
-  @media (max-width: 350px) { .name { font-size: 11px; } .board, .tray { gap: 6px; } }
-  @media (min-width: 900px), (min-width: 600px) and (max-height: 560px) { :root { --chrome: 100px; } }
-  @media (min-width: 600px) and (max-height: 560px) {
-    :root { --chrome: 76px; }
-    .stage { flex-direction: row; height: max(230px, calc(var(--vh) - var(--chrome))); }
-    .board, .tray { flex: 1 1 0; }
-    .tray { grid-template-columns: repeat(var(--tc), minmax(0, 1fr)); }
-    .name { font-size: 11px; }
-    .hint-btn { margin-top: 0; }
+
+  .tools { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .win { background: rgba(58,53,96,.45); }
+  @media (max-width: 420px) { .choices .chip { padding-left: 11px; padding-right: 11px; font-size: 15px; } }
+  @media (max-width: 350px) { .choices .chip { padding-left: 8px; padding-right: 8px; font-size: 13px; } }
+  @media (max-width: 599px) and (max-height: 720px) { :root { --chrome: 176px; } .tools { margin-top: 9px; } }
+  @media (min-width: 900px), (min-width: 600px) and (max-height: 560px) {
+    :root { --chrome: 110px; }
+    .stage { flex-direction: row; gap: 18px; }
+    .sheet { height: 100%; }
+    .tray { flex: 0 0 38%; height: 100%; max-height: 640px; grid-template-columns: repeat(var(--tw), minmax(0, 1fr)); }
+    .tools { flex-direction: column; align-items: flex-start; }
   }
-  @media (max-width: 599px), (min-width: 561px) and (min-height: 561px) { .tray { grid-template-columns: repeat(var(--pc), minmax(0, 1fr)); } }
+  @media (min-width: 600px) and (max-height: 560px) {
+    :root { --chrome: 84px; }
+    .stage { height: max(230px, calc(var(--vh) - var(--chrome))); }
+    .play { grid-template-columns: 170px minmax(0, 1fr); }
+    .play .choices { flex-wrap: wrap; justify-content: flex-start; }
+    .tools { margin-top: 0; }
+    .tools .pill { font-size: 15px; min-height: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -66,105 +77,180 @@
   </div>
 
   <div class="choices" role="group" aria-label="Pick a mode">
-    <button class="chip" data-mode="shapes" aria-pressed="true">Shapes</button>
-    <button class="chip" data-mode="colors" aria-pressed="false">Colors</button>
-    <button class="chip" data-mode="es" aria-pressed="false">Español</button>
-  </div>
-
-  <div class="scorebar">
-    <div><b id="score">0</b>Score</div><div><b id="streak">0</b>In a row</div><div><b id="level">1</b>Level</div>
+    <button class="chip" type="button" data-mode="shapes" aria-pressed="true">Shapes</button>
+    <button class="chip" type="button" data-mode="colors" aria-pressed="false">Colors</button>
+    <button class="chip" type="button" data-mode="draw" aria-pressed="false">Drawings</button>
+    <button class="chip" type="button" data-mode="es" aria-pressed="false">Español</button>
   </div>
 
   <div class="stage">
-    <div class="board" id="board" aria-label="Matching board"></div>
-    <div class="tray" id="tray" aria-label="Pieces"></div>
+    <div class="sheet"><svg class="board" id="board" role="group" aria-label="Matching board"></svg></div>
+    <div class="tray" id="tray" role="group" aria-label="Pieces"></div>
   </div>
-  <button class="pill hint-btn" id="hint" type="button">Give me a hint</button>
+  <div class="tools">
+    <button class="pill" id="hint" type="button">Give me a hint</button>
+    <button class="pill" id="next" type="button">Next board</button>
+  </div>
   <div class="sr" id="live" aria-live="polite"></div>
 </main>
 <script src="../kit.js"></script>
 <script>
   const { play, say, shuffle } = Kit;
-  // Shapes, colors and Spanish words from Hallie's original game
-  const SHAPES = {
-    circle: ["Circle", "Círculo", "#7B3FA0"], square: ["Square", "Cuadrado", "#F47920"], triangle: ["Triangle", "Triángulo", "#E8315B"],
-    rectangle: ["Rectangle", "Rectángulo", "#4A90D9"], oval: ["Oval", "Óvalo", "#6DB33F"], star: ["Star", "Estrella", "#E6B800"],
-    hexagon: ["Hexagon", "Hexágono", "#E6B800"], pentagon: ["Pentagon", "Pentágono", "#E8272A"], octagon: ["Octagon", "Octágono", "#4CAF50"],
+
+  // ---------- Hallie's colors, as printed ----------
+  const INK = "#111";
+  const C = {
+    red: ["Red", "Rojo", "#D4202A"], orange: ["Orange", "Naranja", "#E8862E"], yellow: ["Yellow", "Amarillo", "#F4EA2C"], green: ["Green", "Verde", "#86BE3C"],
+    blue: ["Blue", "Azul", "#45A9E0"], purple: ["Purple", "Morado", "#6C1F7F"], pink: ["Pink", "Rosado", "#BE2350"], gray: ["Gray", "Gris", "#7C706D"],
   };
-  const COLORS = {
-    red: ["Red", "Rojo", "#E8272A"], orange: ["Orange", "Naranja", "#F47920"], yellow: ["Yellow", "Amarillo", "#E6B800"],
-    green: ["Green", "Verde", "#4CAF50"], blue: ["Blue", "Azul", "#4A90D9"], purple: ["Purple", "Morado", "#7B3FA0"],
-  };
-  const S = Object.keys(SHAPES), S6 = ["circle", "square", "triangle", "oval", "rectangle", "star"], C = Object.keys(COLORS);
-  const LEVELS = {
-    shapes: [S.slice(0, 3), S6, S],
-    colors: [C.slice(0, 3), C],
-    es: [S.slice(0, 3), C.slice(0, 3), S6, C, S],
+  const NAMES = {
+    circle: ["Circle", "Círculo"], square: ["Square", "Cuadrado"], triangle: ["Triangle", "Triángulo"], rectangle: ["Rectangle", "Rectángulo"], oval: ["Oval", "Óvalo"],
+    star: ["Star", "Estrella"], hexagon: ["Hexagon", "Hexágono"], pentagon: ["Pentagon", "Pentágono"], octagon: ["Octagon", "Octágono"],
   };
 
-  const poly = (n, turn) => Array.from({ length: n }, (_, i) => { const a = turn + i * 2 * Math.PI / n; return `${(50 + 43 * Math.cos(a)).toFixed(1)},${(50 + 43 * Math.sin(a)).toFixed(1)}`; }).join(" ");
-  const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 20 : 45; return `${(50 + r * Math.cos(a)).toFixed(1)},${(52 + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
-  const BODY = {
-    circle: '<circle cx="50" cy="50" r="42"', square: '<rect x="10" y="10" width="80" height="80" rx="7"', triangle: '<polygon points="50,9 93,89 7,89"',
-    rectangle: '<rect x="5" y="24" width="90" height="52" rx="7"', oval: '<ellipse cx="50" cy="50" rx="45" ry="28"', star: `<polygon points="${star}"`,
-    hexagon: `<polygon points="${poly(6, 0)}"`, pentagon: `<polygon points="${poly(5, -Math.PI / 2)}"`, octagon: `<polygon points="${poly(8, Math.PI / 8)}"`,
-  };
-  const isColor = (k) => k in COLORS;
-  const info = (k) => SHAPES[k] || COLORS[k];
-  function draw(k, filled) {
-    const body = isColor(k) ? '<rect x="10" y="10" width="80" height="80" rx="20"' : BODY[k];
-    const paint = filled ? `fill="${info(k)[2]}" stroke="#3a3560" stroke-width="4"` : isColor(k)
-      ? `fill="${info(k)[2]}" fill-opacity=".3" stroke="${info(k)[2]}" stroke-width="4" stroke-dasharray="9 7"`
-      : 'fill="rgba(180,160,220,.22)" stroke="#6a5a8a" stroke-width="4"';
-    return `<svg viewBox="0 0 100 100" aria-hidden="true">${body} ${paint} stroke-linejoin="round"/></svg>`;
+  // ---------- Geometry. Positions are measured from the real sheets, on an 850 x 1100 page ----------
+  const pts = (cx, cy, n, turn, r, r2) => Array.from({ length: n }, (_, i) => {
+    const a = (turn + i * 360 / n - 90) * Math.PI / 180, q = r2 && i % 2 ? r2 : r;
+    return `${(cx + q * Math.cos(a)).toFixed(1)},${(cy + q * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+  const poly = (p) => `<polygon points="${p}"`;
+  // key, color, drawing, label spot [x, y, anchor, turn], Spanish label spot if it needs its own, box [x, y, w, h]
+  const SHEET_1 = { box: [120, 82, 680, 872], items: [
+    ["oval", "green", '<ellipse cx="230" cy="253" rx="80" ry="130"', [258, 358, "middle", -28], [230, 340, "middle", 0], [150, 123, 160, 260]],
+    ["rectangle", "blue", '<rect x="382" y="134" width="335" height="158"', [703, 278, "end", 0], 0, [382, 134, 335, 158]],
+    ["hexagon", "yellow", poly(pts(497, 420, 6, 30, 108)), [497, 501, "middle", 0], [497, 501, "middle", 0], [389, 326, 216, 188]],
+    ["square", "orange", '<rect x="160" y="432" width="196" height="196"', [343, 615, "end", 0], 0, [160, 432, 196, 196]],
+    ["triangle", "gray", poly("641,457 765,665 517,665"), [735, 652, "end", 0], [641, 652, "middle", 0], [517, 457, 248, 208]],
+    ["pentagon", "red", poly(pts(307, 820, 5, 0, 142)), [382, 922, "end", 0], [307, 922, "middle", 0], [172, 678, 270, 257]],
+    ["circle", "purple", '<circle cx="664" cy="808" r="98"', [700, 880, "middle", -27], [664, 872, "middle", 0], [566, 710, 196, 196]],
+  ] };
+  const SHEET_2 = { box: [70, 82, 720, 880], items: [
+    ["octagon", "green", poly(pts(250, 278, 8, 22.5, 132)), [296, 388, "end", 0], [250, 388, "middle", 0], [128, 156, 244, 244]],
+    ["star", "yellow", poly(pts(622, 247, 10, -27, 142, 65)), [710, 290, "end", 0], [626, 262, "middle", 0], [480, 108, 270, 281]],
+    ["circle", "blue", '<circle cx="455" cy="372" r="68"', [470, 419, "middle", -16], [455, 410, "middle", 0], [387, 304, 136, 136]],
+    ["rectangle", "purple", '<rect x="185" y="460" width="130" height="266"', [304, 713, "end", 0], [250, 713, "middle", 0], [185, 460, 130, 266]],
+    ["triangle", "pink", poly("562,418 752,742 372,742"), [722, 729, "end", 0], 0, [372, 418, 380, 324]],
+    ["oval", "orange", '<ellipse cx="312" cy="850" rx="208" ry="80"', [392, 911, "middle", -8], [380, 911, "middle", -7], [104, 770, 416, 160]],
+    ["square", "gray", '<rect x="602" y="789" width="136" height="136"', [727, 912, "end", 0], [670, 912, "middle", 0], [602, 789, 136, 136]],
+  ] };
+  const shapeBoard = (s) => ({ box: s.box, items: s.items.map(([k, c, el, lab, es, b]) => ({
+    key: k, match: k, b, name: NAMES[k], talk: NAMES[k],
+    spot: () => `${el} fill="#fff" stroke="${INK}" stroke-width="10" stroke-linejoin="miter"/>${label(NAMES[k], lab, es, INK)}`,
+    glow: `${el} fill="none" stroke="#B88BE0" stroke-width="30" stroke-linejoin="round"/>`,
+    put: () => `${el} fill="${C[c][2]}" stroke="${INK}" stroke-width="10" stroke-linejoin="miter"/>${label(NAMES[k], lab, es, c === "yellow" ? INK : "#fff")}`,
+    // laminate edge around the cut-out
+    edge: `${el} fill="rgba(255,255,255,.75)" stroke="rgba(255,255,255,.85)" stroke-width="28" stroke-linejoin="round"/>`,
+  })) });
+  function label(w, en, es, fill) {
+    const [x, y, a, r] = isEs() && es ? es : en;
+    return `<text x="${x}" y="${y}" font-size="${isEs() ? 25 : 28}" text-anchor="${a}" fill="${fill}" transform="rotate(${r} ${x} ${y})">${word(w).toUpperCase()}</text>`;
   }
 
+  // ---------- Color squares and the pictures that go on them ----------
+  const L = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+  const PICS = {
+    purple: ["butterfly", "mariposa morada", `<g ${L} fill="#8B3FA8"><path d="M50 44C42 16 12 6 6 20s6 32 44 34ZM50 44C58 16 88 6 94 20s-6 32-44 34Z"/><path d="M49 54C28 52 16 66 22 80s24 8 28-20ZM51 54c21-2 33 12 27 26s-24 8-28-20Z" fill="#A65CC4"/><path d="M44 46 18 20M44 50 12 34M56 46 82 20M56 50 88 34M46 60 28 76M54 60 72 76" fill="none" stroke-width="2"/><path d="M48 32C46 20 40 14 34 12M52 32C54 20 60 14 66 12" fill="none" stroke-width="2.5"/><ellipse cx="50" cy="52" rx="4.5" ry="21" fill="${INK}"/></g><g fill="#fff"><circle cx="11" cy="20" r="2"/><circle cx="12" cy="28" r="1.7"/><circle cx="19" cy="14" r="1.7"/><circle cx="89" cy="20" r="2"/><circle cx="88" cy="28" r="1.7"/><circle cx="81" cy="14" r="1.7"/><circle cx="26" cy="80" r="1.8"/><circle cx="74" cy="80" r="1.8"/></g>`],
+    red: ["apple", "manzana roja", `<g ${L}><path d="M50 32C38 20 10 24 10 54c0 24 18 40 30 40 5 0 7-3 10-3s5 3 10 3c12 0 30-16 30-40 0-30-28-34-40-22Z" fill="#CF1F2C"/><path d="M50 36c-1-12 1-20 7-28" fill="none" stroke-width="5"/><path d="M58 20c8-14 22-14 30-10-6 12-18 16-30 10Z" fill="#4FA83D"/><path d="M40 36c6 5 14 5 20 0" fill="none"/></g><path d="M22 50c1-9 5-13 11-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`],
+    orange: ["orange", "naranja", `<g ${L}><circle cx="50" cy="60" r="35" fill="#F0761F" stroke-width="5"/><path d="M50 26C36 28 24 22 18 8c16-2 28 4 32 18Z" fill="#3E8E3A" stroke-width="4"/><path d="M50 26c2-12 12-20 28-20-2 14-12 22-28 20Z" fill="#3E8E3A" stroke-width="4"/></g><path d="M25 62c0-10 5-17 12-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g fill="#C9580F"><circle cx="58" cy="76" r="1.6"/><circle cx="66" cy="68" r="1.6"/><circle cx="50" cy="84" r="1.6"/><circle cx="70" cy="56" r="1.6"/></g>`],
+    blue: ["elephant", "elefante azul", `<g ${L}><path d="M90 50c6 4 6 12 4 18" fill="none"/><path d="M40 46c6-12 48-16 52 12v32H78V76H60v14H46Z" fill="#3E8FC4"/><path d="M28 62C26 78 24 88 10 84" fill="none" stroke-width="17"/><path d="M28 62C26 78 24 88 10 84" fill="none" stroke="#7CC4EC" stroke-width="11"/><circle cx="34" cy="46" r="23" fill="#7CC4EC"/><path d="M46 30c16-10 28 2 26 18-2 14-16 20-24 12-6-6-6-22-2-30Z" fill="#A5D8F4"/></g><circle cx="24" cy="44" r="6.5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="23" cy="45" r="3.2" fill="${INK}"/><circle cx="38" cy="44" r="6.5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="37" cy="45" r="3.2" fill="${INK}"/><g fill="#fff" stroke="${INK}" stroke-width="1.5"><path d="M47 90a3 3 0 0 1 6 0ZM53 90a3 3 0 0 1 6 0ZM79 90a3 3 0 0 1 6 0ZM85 90a3 3 0 0 1 6 0Z"/></g>`],
+    green: ["clover", "trébol verde", `<g ${L}><path d="M51 50c4 18 10 30 22 42" fill="none" stroke-width="8"/><path d="M51 50c4 18 10 30 22 42" fill="none" stroke="#5DA22E" stroke-width="3.5"/><g fill="#74B83A"><path id="lf" d="M50 50C36 46 22 34 27 20c4-11 18-11 23 0 5-11 19-11 23 0 5 14-9 26-23 30Z"/><path d="M50 50C36 46 22 34 27 20c4-11 18-11 23 0 5-11 19-11 23 0 5 14-9 26-23 30Z" transform="rotate(90 50 50)"/><path d="M50 50C36 46 22 34 27 20c4-11 18-11 23 0 5-11 19-11 23 0 5 14-9 26-23 30Z" transform="rotate(180 50 50)"/><path d="M50 50C36 46 22 34 27 20c4-11 18-11 23 0 5-11 19-11 23 0 5 14-9 26-23 30Z" transform="rotate(270 50 50)"/></g><path d="M50 50V24M50 50h26M50 50v26M50 50H24" fill="none" stroke="#4C8A22" stroke-width="2"/></g>`.replace(' id="lf"', "")],
+    yellow: ["ladybug", "mariquita amarilla", `<g ${L}><path d="M22 44C16 32 12 26 6 22M30 40C28 28 26 20 22 14" fill="none"/><circle cx="6" cy="22" r="3" fill="${INK}"/><circle cx="22" cy="14" r="3" fill="${INK}"/><path d="M34 76v12h-6M48 78v12h-6M62 78v12h-6M76 76v12h-6" fill="none" stroke-width="4"/><circle cx="25" cy="58" r="19" fill="${INK}"/><path d="M28 78C26 46 42 28 62 28s34 20 34 50Z" fill="#F7E11E"/></g><g fill="${INK}"><circle cx="48" cy="48" r="5"/><circle cx="66" cy="42" r="5"/><circle cx="82" cy="54" r="5"/><circle cx="62" cy="60" r="5"/><circle cx="44" cy="66" r="5"/><circle cx="80" cy="70" r="5"/></g><circle cx="17" cy="54" r="5" fill="#fff"/><circle cx="29" cy="54" r="5" fill="#fff"/><circle cx="16" cy="55" r="2.3" fill="${INK}"/><circle cx="28" cy="55" r="2.3" fill="${INK}"/><path d="M15 65c4 5 10 5 14 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`],
+  };
+  const SQ = { purple: "#7A4BA3", red: "#D42B45", orange: "#DE6A22", blue: "#1F5A94", green: "#35933F", yellow: "#F2E416" };
+  const COLOR_SHEET = { box: [0, 0, 580, 850], items: ["purple", "red", "orange", "blue", "green", "yellow"].map((k, i) => {
+    const x = 36 + (i % 2) * 264, y = 34 + Math.floor(i / 2) * 264, pic = (s, px, py) => `<g transform="translate(${px} ${py}) scale(${s})">${PICS[k][2]}</g>`;
+    const [en, es] = PICS[k], talk = [en === "orange" ? "Orange" : `${C[k][0]} ${en}`, es[0].toUpperCase() + es.slice(1)];
+    const sq = `<rect x="${x}" y="${y}" width="244" height="244" rx="40"`;
+    return {
+      key: k, match: k, b: [x + 27, y + 8, 190, 190], name: C[k], talk,
+      spot: () => `${sq} fill="${SQ[k]}"/><text x="${x + 122}" y="${y + 232}" font-size="30" text-anchor="middle" fill="${k === "yellow" ? INK : "#fff"}">${word(C[k]).toUpperCase()}</text>`,
+      glow: `${sq} fill="none" stroke="#B88BE0" stroke-width="22"/>`,
+      put: () => pic(1.9, x + 27, y + 8),
+      edge: `<rect x="${x + 21}" y="${y + 2}" width="202" height="202" rx="26" fill="#fff"/>`, keepEdge: true,
+    };
+  }) };
+
+  // ---------- Hallie's own marker drawings, cut from her pages ----------
+  const DRAWN = [
+    ["half", "red", "Red half circle", 248, 112, 330, 280], ["rect", "light blue", "Light blue rectangle", 321, 134, 296, 200], ["circle", "brown", "Brown circle", 224, 198, 360, 231],
+    ["star", "gold", "Gold star", 207, 182, 282, 222], ["tri", "green", "Green triangle", 264, 254, 302, 213], ["fly", "purple", "Purple butterfly", 232, 296, 324, 267],
+    ["smile", "pink", "Pink smiley face", 225, 226, 356, 220], ["heart", "red", "Red heart", 246, 200, 308, 204], ["dia", "dark blue", "Dark blue diamond", 171, 228, 320, 218],
+  ];
+  const DRAW_SHEET = { box: [0, 0, 1200, 950], items: DRAWN.map(([k, c, talk, w, h, sw, sh], i) => {
+    const cx = 205 + (i % 3) * 395, cy = 165 + Math.floor(i / 3) * 315, f = Math.min(158 / w, 158 / h), dw = w * f, dh = h * f;
+    const b = [cx - 95, cy - 95, 190, 190], nm = [c[0].toUpperCase() + c.slice(1)];
+    return {
+      key: k, match: c, b, name: [nm[0], nm[0]], talk: [talk, talk], // the two reds are the same marker, so either spot is right
+      spot: () => `<image href="art/s-${k}.webp" x="${cx - sw / 2}" y="${cy - sh / 2}" width="${sw}" height="${sh}"/>`,
+      glow: `<rect x="${cx - 178}" y="${cy - 146}" width="356" height="292" rx="26" fill="none" stroke="#B88BE0" stroke-width="16"/>`,
+      put: () => `<image href="art/d-${k}.webp" x="${cx - dw / 2}" y="${cy - dh / 2}" width="${dw}" height="${dh}"/>`,
+      edge: `<rect x="${cx - 95}" y="${cy - 95}" width="190" height="190" rx="24" fill="#fff" stroke="#d9d3ea" stroke-width="3"/>`, keepEdge: true, at: [cx, cy],
+    };
+  }) };
+
+  const BOARDS = {
+    shapes: [shapeBoard(SHEET_1), shapeBoard(SHEET_2)], colors: [COLOR_SHEET], draw: [DRAW_SHEET],
+    es: [COLOR_SHEET, shapeBoard(SHEET_1), shapeBoard(SHEET_2)],
+  };
+
+  // ---------- The game ----------
   const $ = (id) => document.getElementById(id), board = $("board"), tray = $("tray");
-  let mode = "shapes", level = 0, score = 0, streak = 0, placed = 0, keys = [], selected = null;
-  const word = (k) => info(k)[mode === "es" ? 1 : 0];
-  const speak = (k) => say(word(k), mode === "es" ? "es-MX" : "en-US");
-  function show() { $("score").textContent = score; $("streak").textContent = streak; $("level").textContent = level + 1; }
+  let mode = "shapes", page = 0, items = [], placed = 0, selected = null;
+  function isEs() { return mode === "es"; }
+  function word(w) { return w[isEs() ? 1 : 0]; }
+  const speak = (t) => say(word(t), isEs() ? "es-MX" : "en-US");
+  const byKey = (k) => items.find((x) => x.key === k);
 
   function build() {
-    keys = LEVELS[mode][level]; placed = 0; selected = null;
-    const n = keys.length, stage = board.parentNode, pc = n === 9 ? 5 : 3;
-    stage.style.setProperty("--c", 3); stage.style.setProperty("--pc", pc); stage.style.setProperty("--tc", n === 3 ? 1 : n === 6 ? 2 : 3);
-    stage.style.setProperty("--br", n / 3); stage.style.setProperty("--tr", Math.ceil(n / pc));
-    board.innerHTML = ""; tray.innerHTML = "";
-    keys.forEach((k) => {
-      const t = document.createElement("button");
-      t.type = "button"; t.className = "target"; t.dataset.key = k;
-      t.innerHTML = `${draw(k, false)}<span class="name">${word(k)}</span>`;
-      t.setAttribute("aria-label", `${word(k)} spot`);
+    const B = BOARDS[mode][page];
+    items = B.items; placed = 0; selected = null;
+    board.setAttribute("viewBox", B.box.join(" ")); board.style.setProperty("--ar", B.box[2] / B.box[3]);
+    const n = items.length;
+    tray.style.setProperty("--tc", n === 9 ? 5 : n === 7 ? 4 : 3); tray.style.setProperty("--tw", n === 9 ? 3 : 2);
+    board.innerHTML = items.map((x) => `<g class="target" data-key="${x.key}" tabindex="0" role="button" aria-label="${word(x.name)} spot"><g class="glow">${x.glow}</g>${x.spot()}</g>`).join("");
+    [...board.children].forEach((t) => {
       t.onclick = () => { if (selected) drop(selected, t); };
-      board.appendChild(t);
+      t.onkeydown = (e) => { if ((e.key === "Enter" || e.key === " ") && selected) { e.preventDefault(); drop(selected, t); } };
     });
-    shuffle(keys).forEach((k) => {
-      const p = document.createElement("div");
-      p.className = "piece"; p.dataset.key = k; p.tabIndex = 0;
-      p.setAttribute("role", "button"); p.setAttribute("aria-label", word(k));
-      p.innerHTML = `${draw(k, true)}<span class="name">${word(k)}</span>`;
+    tray.innerHTML = "";
+    shuffle(items).forEach((x) => {
+      const p = document.createElement("div"), [bx, by, w, h] = x.b;
+      p.className = "piece"; p.dataset.key = x.key; p.tabIndex = 0;
+      p.setAttribute("role", "button"); p.setAttribute("aria-label", word(x.talk));
+      p.innerHTML = `<svg viewBox="${bx - 15} ${by - 15} ${w + 30} ${h + 30}" aria-hidden="true">${x.edge}${x.put()}</svg>`;
       drag(p); tray.appendChild(p);
     });
-    show();
+    $("next").hidden = BOARDS[mode].length < 2;
   }
 
-  const targetAt = (x, y) => [...board.children].find((t) => { const r = t.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+  // Which spot is under the finger. The matching spot wins if it's close, so little hands get some help.
+  const done = (t) => t.classList.contains("right");
+  function targetAt(x, y, p) {
+    const want = byKey(p.dataset.key).match;
+    const hits = [...board.children].filter((t) => !done(t)).map((t) => {
+      const k = board.getScreenCTM(), b = byKey(t.dataset.key).b, r = { l: b[0] * k.a + k.e - 14, t: b[1] * k.d + k.f - 14, w: b[2] * k.a + 28, h: b[3] * k.d + 28 };
+      return { t, in: x >= r.l && x <= r.l + r.w && y >= r.t && y <= r.t + r.h, ok: byKey(t.dataset.key).match === want, d: Math.hypot(x - r.l - r.w / 2, y - r.t - r.h / 2) };
+    }).filter((h) => h.in).sort((a, b) => b.ok - a.ok || a.d - b.d);
+    return hits[0] && hits[0].t;
+  }
   function drag(p) {
-    let sx, sy, moved, over;
+    let sx, sy, moved, over, grow, lift;
     p.addEventListener("pointerdown", (e) => {
       e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch (x) {}
       sx = e.clientX; sy = e.clientY; moved = false; over = null;
+      // Pieces grow to the same size as their spot on the board. On touch they float a bit above the finger.
+      grow = board.getScreenCTM().a / p.firstElementChild.getScreenCTM().a; lift = e.pointerType === "touch" ? 26 : 0;
       p.classList.remove("back", "hint"); p.classList.add("dragging");
     });
     p.addEventListener("pointermove", (e) => {
       if (!p.classList.contains("dragging")) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
-      p.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
-      const t = targetAt(e.clientX, e.clientY);
+      if (!moved) return;
+      p.style.transform = `translate(${dx}px, ${dy - lift}px) scale(${grow})`;
+      const t = targetAt(e.clientX, e.clientY - lift, p);
       if (over && over !== t) over.classList.remove("over");
-      if (t && !t.classList.contains("right")) t.classList.add("over");
+      if (t) t.classList.add("over");
       over = t;
     });
     const end = (e) => {
@@ -172,7 +258,7 @@
       p.classList.remove("dragging"); if (over) over.classList.remove("over");
       if (e.type === "pointercancel") return home(p);
       if (!moved) { p.style.transform = ""; return pickUp(p); }
-      const t = targetAt(e.clientX, e.clientY);
+      const t = targetAt(e.clientX, e.clientY - lift, p);
       t ? drop(p, t) : home(p);
     };
     p.addEventListener("pointerup", end); p.addEventListener("pointercancel", end);
@@ -182,42 +268,46 @@
   function pickUp(p) {
     if (selected) selected.classList.remove("selected");
     selected = selected === p ? null : p;
-    if (selected) { p.classList.add("selected"); play("pop"); speak(p.dataset.key); }
+    if (selected) { p.classList.add("selected"); play("pop"); speak(byKey(p.dataset.key).talk); }
   }
 
   function drop(p, t) {
-    const k = p.dataset.key;
-    if (t.classList.contains("right")) return home(p);
-    if (t.dataset.key !== k) {
-      streak = 0; show(); play("bad"); home(p);
-      t.classList.remove("wiggle"); void t.offsetWidth; t.classList.add("wiggle");
+    const a = byKey(p.dataset.key), b = byKey(t.dataset.key);
+    if (done(t)) return home(p);
+    if (a.match !== b.match) {
+      play("bad"); home(p);
+      t.classList.remove("wiggle"); void t.getBoundingClientRect(); t.classList.add("wiggle");
       return;
     }
     p.classList.remove("selected"); selected = null; p.style.transform = ""; p.classList.add("placed"); p.tabIndex = -1;
-    t.classList.add("right"); t.innerHTML = `${draw(k, true)}<span class="name">${word(k)}</span>`;
-    streak++; score += 10 + streak; placed++; show(); play("good"); speak(k); $("live").textContent = `${word(k)}, matched`;
-    if (placed < keys.length) return;
-    const last = level === LEVELS[mode].length - 1, es = mode === "es";
+    t.classList.add("right"); t.classList.remove("wiggle");
+    const move = a !== b ? ` transform="translate(${b.at[0] - a.at[0]} ${b.at[1] - a.at[1]})"` : "";
+    t.insertAdjacentHTML("beforeend", `<g${move}><g class="put">${a.keepEdge ? a.edge : ""}${a.put()}</g></g>`);
+    placed++; play("good"); speak(a.talk); $("live").textContent = `${word(a.talk)}, matched`;
+    if (placed < items.length) return;
+    const last = page === BOARDS[mode].length - 1, es = isEs(), one = BOARDS[mode].length === 1, now = `${mode}${page}`;
     setTimeout(() => {
+      if (now !== `${mode}${page}` || placed < items.length) return; // they already moved on
       Kit.win({
         title: es ? "¡Muy bien!" : last ? "Superstar!" : "Amazing!", lang: es ? "es-MX" : "en-US",
-        text: last ? `You finished every level with ${score} points!` : `Level ${level + 1} done. You have ${score} points!`,
-        again: () => { if (last) { level = 0; score = 0; streak = 0; } else level++; build(); },
+        text: last && !one ? "You finished every board!" : "Every piece found its spot!",
+        again: () => { page = last ? 0 : page + 1; build(); },
       });
-      $("play-again").textContent = last ? "Play again" : "Next level";
-    }, 900);
+      $("play-again").textContent = last ? "Play again" : "Next board";
+    }, 1100);
   }
 
   $("hint").onclick = () => {
     const p = shuffle([...tray.children].filter((x) => !x.classList.contains("placed")))[0];
     if (!p) return;
-    const t = [...board.children].find((x) => x.dataset.key === p.dataset.key);
-    p.classList.add("hint"); t.classList.add("over"); speak(p.dataset.key);
+    const a = byKey(p.dataset.key), t = [...board.children].find((x) => !done(x) && byKey(x.dataset.key).match === a.match);
+    p.classList.add("hint"); t.classList.add("over"); speak(a.talk);
     setTimeout(() => { p.classList.remove("hint"); t.classList.remove("over"); }, 1600);
   };
+  $("next").onclick = () => { page = (page + 1) % BOARDS[mode].length; build(); play("pop"); };
   document.querySelectorAll(".chip").forEach((c) => c.onclick = () => {
     document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
-    mode = c.dataset.mode; level = 0; score = 0; streak = 0; build();
+    mode = c.dataset.mode; page = 0; build();
   });
   build();
 </script>

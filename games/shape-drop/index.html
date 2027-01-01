@@ -24,7 +24,7 @@
   }
   .board { margin-left: auto; margin-right: auto; display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 3), 1fr); margin-bottom: 14px; }
   .slot {
-    aspect-ratio: 1; border-radius: 18px; background: rgba(255,255,255,.55);
+    aspect-ratio: 1; border-radius: 18px; background: #fff;
     display: flex; align-items: center; justify-content: center; padding: 12%; position: relative;
     transition: background .2s;
   }
@@ -77,8 +77,8 @@
 <script src="../kit.js"></script>
 <script>
   const { shape, outline, play, say, shuffle } = Kit;
-  const NAMES = ["circle", "square", "triangle", "star", "heart", "oval", "diamond", "hexagon", "rectangle"];
-  const COLORS = ["#D7303F", "#F08A24", "#F7C531", "#4FA83D", "#3A8DDE", "#8E6BC7", "#F28BB0"];
+  const NAMES = ["circle", "square", "triangle", "star", "heart", "oval", "diamond", "hexagon", "rectangle", "pentagon", "octagon"];
+  const COLORS = ["#D4202A", "#E8862E", "#F4EA2C", "#86BE3C", "#45A9E0", "#6C1F7F", "#BE2350", "#7C706D"];
   const board = document.getElementById("board"), tray = document.getElementById("tray");
   let n = 3, placed = 0, selected = null;
 
@@ -90,14 +90,14 @@
     board.innerHTML = ""; tray.innerHTML = "";
     keys.forEach((k) => {
       const s = document.createElement("button");
-      s.type = "button"; s.className = "slot"; s.dataset.key = k; s.innerHTML = outline(k);
+      s.type = "button"; s.className = "slot"; s.dataset.key = k; s.innerHTML = outline(k, true);
       s.setAttribute("aria-label", `${k} home`);
       s.onclick = () => { if (selected) tryPlace(selected, s); };
       board.appendChild(s);
     });
     shuffle(keys).forEach((k, i) => {
       const p = document.createElement("div");
-      p.className = "piece"; p.dataset.key = k; p.innerHTML = shape(k, colors[i % colors.length]);
+      p.className = "piece"; p.dataset.key = k; p.innerHTML = shape(k, colors[i % colors.length], true);
       p.setAttribute("role", "button"); p.setAttribute("aria-label", k); p.tabIndex = 0;
       makeDraggable(p);
       tray.appendChild(p);
