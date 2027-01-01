@@ -60,33 +60,13 @@
     return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
   }
 
-  function sendToMailchimp(addr, resultTitle) {
-    try {
-      var frameName = "mc-frame-" + Date.now();
-      var iframe = el("iframe", { name: frameName, title: "signup", style: "display:none" });
-      document.body.appendChild(iframe);
-      var form = el("form", { action: mc.action, method: "POST", target: frameName, style: "display:none" });
-      var fields = { EMAIL: addr };
-      fields[mc.botField] = "";
-      if (mc.resultField) fields[mc.resultField] = resultTitle;
-      for (var name in fields) {
-        var input = el("input", { type: "hidden", name: name });
-        input.value = fields[name];
-        form.appendChild(input);
-      }
-      document.body.appendChild(form);
-      form.submit();
-      setTimeout(function () { form.remove(); }, 1000);
-    } catch (e) { /* the result still shows even if signup fails */ }
-  }
-
   function renderGate() {
     root.innerHTML = "";
     root.appendChild(progress(100));
     var wrap = el("div", { class: "gate" });
     var h = el("h2", { tabindex: "-1" }, "Your result is ready.");
     wrap.appendChild(h);
-    wrap.appendChild(el("p", { class: "lede" }, "Want my notes too? I send honest thoughts, journal prompts, and new podcast episodes now and then. Unsubscribe anytime."));
+    wrap.appendChild(el("p", { class: "lede" }, "Want my monthly note too? Once a month I share what's new with the app, the podcast, and my books, and how to use it in your own life. Unsubscribe anytime."));
     var form = el("form", { novalidate: "" });
     var field = el("div", { class: "field" });
     var label = el("label", { for: "email", class: "small", style: "position:absolute;left:-9999px" }, "Email address");
@@ -101,7 +81,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "Enter an email like name@example.com."; input.focus(); return; }
       email = v;
       var key = score();
-      sendToMailchimp(v, data.types[key].title);
+      window.hwSignup({ source: "quiz", email: v, quiz: data.quizId, result: data.types[key].title }, mc, data.types[key].title);
       renderResult(key);
     });
     wrap.appendChild(form);
