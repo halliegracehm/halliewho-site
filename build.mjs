@@ -670,12 +670,21 @@ for (const p of PATTERNS) {
 {
   const page = "walk-with-me/";
   const w = cfg.walkChallenge;
+  const when = (d, o) => new Date(d).toLocaleString("en-US", { timeZone: "America/Chicago", ...o });
+  const walkTime = (d) => when(d, { hour: "numeric", minute: "2-digit" }).replace(":00", "");
+  const walks = (cfg.walks || []).map((x) => `<li data-day="${x.start.slice(0, 10)}"><span class="walk-when"><strong>${when(x.start, { weekday: "long", month: "long", day: "numeric" })}</strong><span>${walkTime(x.start)}</span></span><span class="walk-where">${esc(x.place)}${x.town ? `, ${esc(x.town)}` : ""}</span><a href="${x.url}" aria-label="Details and RSVP for ${when(x.start, { month: "long", day: "numeric" })} on Facebook">Details and RSVP</a></li>`).join("");
+  const walkEvents = (cfg.walks || []).map((x) => ({
+    "@context": "https://schema.org", "@type": "Event", name: "Set It Down Community Walk", startDate: x.start, isAccessibleForFree: true,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", url: x.url,
+    location: { "@type": "Place", name: x.place, address: { "@type": "PostalAddress", ...(x.town ? { addressLocality: x.town } : {}), addressRegion: "AL", addressCountry: "US" } },
+    organizer: { "@type": "Person", name: "Hallie Morrison", url: cfg.siteUrl },
+  }));
   const days = w.prompts.map((t, i) => `<li><span class="day">Day ${i + 1}</span><span>${esc(t)}</span></li>`).join("");
   write(page, layout({
     page,
     title: `Walk With Me: A Free ${w.days}-Day Walking Challenge | Hallie Who`,
     description: `Join Hallie for a free ${w.days}-day walking challenge. ${w.minutes} minutes a day, one honest question to think about while you walk, wherever you are.`,
-    jsonld: [crumbs([["Home", ""], ["Walk With Me", page]])],
+    jsonld: [crumbs([["Home", ""], ["Walk With Me", page]]), ...walkEvents],
     body: `
 <section class="first">
   <div class="walk-hero">
@@ -693,9 +702,19 @@ for (const p of PATTERNS) {
     <img class="walk-photo" src="${rel(page, "assets/walk-porch.jpg")}" alt="Hallie smiling on a wooden deck under a blue sky" width="800" height="1067">
   </div>
 </section>
+<section id="walks">
+  <div class="measure">
+    <h2>Come walk in person</h2>
+    <p>Set It Down is a free, casual community walk on easy wooded trails near Birmingham. Wear comfortable shoes and come exactly as you are, with a friend or by yourself.</p>
+    <ul class="walk-dates">${walks}</ul>
+    <p class="small" id="no-walks" hidden>New dates are coming soon.</p>
+    <p class="small" style="margin-top:14px">Plans can change with the weather. Check the <a href="${cfg.hikeGroupUrl}">Facebook group</a> before you head out.</p>
+  </div>
+  <script>(function () { var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }), left = 0; document.querySelectorAll(".walk-dates li").forEach(function (li) { if (li.getAttribute("data-day") < today) li.remove(); else left++; }); if (!left) document.getElementById("no-walks").hidden = false; })();</script>
+</section>
 <section>
   <div class="measure">
-    <h2>How it works</h2>
+    <h2>How the challenge works</h2>
     <ol class="steps">
       <li><strong>Sign up</strong> with your email so I know you're walking with me.</li>
       <li><strong>Walk ${w.minutes} minutes</strong> a day, anywhere. Short on time? Ten counts.</li>
@@ -716,7 +735,7 @@ for (const p of PATTERNS) {
     <figure class="portrait"><img src="${rel(page, "assets/walk-bridge.jpg")}" alt="Hallie on a footbridge on a wooded trail" loading="lazy"></figure>
     <div class="measure">
       <h2>Want to walk together for real?</h2>
-      <p>Set It Down Saturdays are in-person community walks near Birmingham. Join the <a href="${cfg.hikeGroupUrl}">Facebook group</a> for hike dates and updates. And if you'd rather talk while you walk, book a <a href="${rel(page, "talk-with-hallie/")}">Walk &amp; Talk</a> with me, by phone or in person.</p>
+      <p>Set It Down Saturdays are in-person community walks near Birmingham. <a href="#walks">See the dates</a>, and join the <a href="${cfg.hikeGroupUrl}">Facebook group</a> for updates. And if you'd rather talk while you walk, book a <a href="${rel(page, "talk-with-hallie/")}">Walk &amp; Talk</a> with me, by phone or in person.</p>
       <div class="actions"><a class="btn" href="${cfg.hikeGroupUrl}">Get hike updates</a><a class="btn ghost" href="${rel(page, "talk-with-hallie/")}">Book a Walk &amp; Talk</a></div>
     </div>
   </div>
@@ -874,7 +893,7 @@ for (const p of PATTERNS) {
       name: "Set It Down",
       photo: "assets/walk-trail.jpg",
       body: `<p>Sometimes the best thing you can do is put it down for a minute. Join a Set It Down hike near Birmingham, or start the free ${cfg.walkChallenge.days}-day Walk With Me challenge anytime, from wherever you are. Get out, get moving, and leave a little weight on the trail.</p>`,
-      buttons: [["Start the walking challenge", rel(page, "walk-with-me/")], ["Follow for hike dates", cfg.hikeGroupUrl]],
+      buttons: [["Start the walking challenge", rel(page, "walk-with-me/")], ["See walk dates", rel(page, "walk-with-me/") + "#walks"]],
     })}
     ${offering({
       kicker: `Free ${h.days}-day program`,

@@ -135,6 +135,18 @@ export default {
     }
   ],
 
+  // Set It Down community walks (shown on /walk-with-me#walks), copied from the Facebook group's events.
+  // start is local time with the UTC offset: -06:00 in winter, -05:00 from mid March to early November.
+  // Past walks hide themselves the day after.
+  walks: [
+    { start: "2027-01-09T13:00:00-06:00", place: "Red Mountain Park", town: "Birmingham", url: "https://www.facebook.com/events/1150922401099242/" },
+    { start: "2027-02-06T13:00:00-06:00", place: "Cahaba River Park", town: "Helena", url: "https://www.facebook.com/events/4701185276831085/" },
+    { start: "2027-03-13T10:00:00-06:00", place: "Shoal Creek Park", town: "", url: "https://www.facebook.com/events/29695814806694278/" },
+    { start: "2027-05-08T09:00:00-05:00", place: "Oak Mountain State Park", town: "Pelham", url: "https://www.facebook.com/events/1711926580324221/" },
+    { start: "2027-06-13T09:00:00-05:00", place: "Shoal Creek Park", town: "Montevallo", url: "https://www.facebook.com/events/2153857715228661/" },
+    { start: "2027-07-10T09:00:00-05:00", place: "Moss Rock Preserve", town: "Hoover", url: "https://www.facebook.com/events/1755980232854767/" }
+  ],
+
   // Walk With Me: free 21-day walking challenge (shown on /walk-with-me).
   // Signups join your Mailchimp list with "Walk With Me" in the QUIZRES field.
   walkChallenge: {

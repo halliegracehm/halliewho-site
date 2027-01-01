@@ -301,3 +301,11 @@ section.first { border-top: 0; padding-top: 40px; }
 .post ul, .post ol { padding-left: 22px; }
 .post img { max-width: 100%; height: auto; border-radius: 14px; display: block; }
 .post blockquote { border-left: 3px solid var(--rose); padding-left: 18px; font-family: var(--serif); font-size: 23px; font-style: italic; }
+
+/* Community walk dates */
+.walk-dates { list-style: none; padding: 0; margin-top: 18px; border-top: 1px solid var(--rule); }
+.walk-dates li { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.walk-when { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.walk-when strong { color: var(--violet-deep); }
+.walk-dates a { justify-self: start; padding: 6px 0; }
+@media (min-width: 640px) { .walk-dates li { grid-template-columns: 1fr 1fr auto; align-items: center; gap: 16px; } .walk-when { flex-direction: column; } }
