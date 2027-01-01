@@ -14,7 +14,7 @@
 <style>
   .grid { display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 3), 1fr); }
   .tile {
-    aspect-ratio: 1; background: var(--cream); border-radius: var(--radius); box-shadow: var(--shadow);
+    aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
     display: flex; align-items: center; justify-content: center; padding: 14%;
     transition: transform .15s ease, opacity .3s;
   }
@@ -59,10 +59,11 @@
     circle: ["circle", "el círculo"], square: ["square", "el cuadrado"], triangle: ["triangle", "el triángulo"],
     star: ["star", "la estrella"], heart: ["heart", "el corazón"], rectangle: ["rectangle", "el rectángulo"],
     oval: ["oval", "el óvalo"], diamond: ["diamond", "el rombo"], hexagon: ["hexagon", "el hexágono"],
+    pentagon: ["pentagon", "el pentágono"], octagon: ["octagon", "el octágono"],
   };
   const COLORS = {
-    red: ["#D7303F", "red", "rojo"], orange: ["#F08A24", "orange", "naranja"], yellow: ["#F7C531", "yellow", "amarillo"],
-    green: ["#4FA83D", "green", "verde"], blue: ["#3A8DDE", "blue", "azul"], purple: ["#8E6BC7", "purple", "morado"],
+    red: ["#D4202A", "red", "rojo"], orange: ["#E8862E", "orange", "naranja"], yellow: ["#F4EA2C", "yellow", "amarillo"],
+    green: ["#86BE3C", "green", "verde"], blue: ["#45A9E0", "blue", "azul"], purple: ["#6C1F7F", "purple", "morado"],
     pink: ["#F28BB0", "pink", "rosado"], brown: ["#8A5A3F", "brown", "café"],
   };
   const GOAL = 8;
