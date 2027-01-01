@@ -25,7 +25,7 @@ export default {
 
   // App support email (shown on /support, /terms-of-use, /privacy-policy) and the date those pages last changed.
   supportEmail: "hello@halliewho.com",
-  legalUpdated: "December 26, 2026",
+  legalUpdated: "December 31, 2026",
 
   // Etsy printables (Innershelfstudio). Each quiz result recommends one of these.
   etsyShop: "https://www.etsy.com/shop/Innershelfstudio",
@@ -277,6 +277,8 @@ export default {
 
   // Mailchimp (from your existing quiz form)
   mailchimp: {
+    // Signups go here first: it adds labels for what each person signed up for and sends the welcome email.
+    signupUrl: "https://myinnermind.halliewho.com/api/add-to-mailchimp",
     action: "https://halliewho.us17.list-manage.com/subscribe/post?u=bbff5252f50b2b7e50b580971&id=0c7f1c8258&f_id=0020e1e3f0",
     botField: "b_bbff5252f50b2b7e50b580971_0c7f1c8258",
     // Create an audience field with this merge tag in Mailchimp to see each person's result.

@@ -307,6 +307,7 @@ for (const q of QUIZ) {
     qs: q.qs, types, mailchimp: cfg.mailchimp, journalUrl: cfg.journalUrl, journalPrice: cfg.journalPrice,
     hubUrl: rel(page, "find-your-pattern/"),
     share: { url: cfg.siteUrl + "/" + page, quiz: q.title },
+    quizId: page.replace(/\/$/, "").split("/").pop(),
   };
   const results = Object.values(q.types).map((t) => `<li><a href="${rel(page, t.page)}">${esc(t.title)}</a></li>`).join("");
   write(page, layout({
@@ -333,7 +334,7 @@ for (const q of QUIZ) {
   </div>
 </section>
 <script type="application/json" id="quiz-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`,
-    scripts: `<script src="${rel(page, "assets/quiz.js")}"></script>`,
+    scripts: `<script src="${rel(page, "assets/signup.js")}"></script><script src="${rel(page, "assets/quiz.js")}"></script>`,
   }));
 }
 
@@ -720,21 +721,14 @@ for (const p of PATTERNS) {
     </div>
   </div>
 </section>
+<script src="${rel(page, "assets/signup.js")}"></script>
 <script>
 (function () {
   var f = document.getElementById("walk-form"), msg = document.getElementById("walk-msg");
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var addr = f.email.value.trim(); if (!addr) return;
-    try {
-      var name = "mc-" + Date.now(), frame = document.createElement("iframe");
-      frame.name = name; frame.style.display = "none"; document.body.appendChild(frame);
-      var form = document.createElement("form"); form.action = ${JSON.stringify(cfg.mailchimp.action)}; form.method = "POST"; form.target = name; form.style.display = "none";
-      var fields = { EMAIL: addr }; fields[${JSON.stringify(cfg.mailchimp.botField)}] = "";
-      ${cfg.mailchimp.resultField ? `fields[${JSON.stringify(cfg.mailchimp.resultField)}] = ${JSON.stringify(w.signupLabel)};` : ""}
-      for (var k in fields) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = fields[k]; form.appendChild(i); }
-      document.body.appendChild(form); form.submit();
-    } catch (err) {}
+    window.hwSignup({ source: "walk", email: addr }, ${JSON.stringify(cfg.mailchimp)}, ${JSON.stringify(w.signupLabel)});
     f.style.display = "none";
     msg.textContent = "You're in! Day 1 starts whenever you're ready. Scroll down for your first question.";
   });
@@ -979,21 +973,14 @@ for (const p of PATTERNS) {
     </div>
   </div>
 </section>
+<script src="${rel(page, "assets/signup.js")}"></script>
 <script>
 (function () {
   var f = document.getElementById("habit-form"), msg = document.getElementById("habit-msg");
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var addr = f.email.value.trim(); if (!addr) return;
-    try {
-      var name = "mc-" + Date.now(), frame = document.createElement("iframe");
-      frame.name = name; frame.style.display = "none"; document.body.appendChild(frame);
-      var form = document.createElement("form"); form.action = ${JSON.stringify(cfg.mailchimp.action)}; form.method = "POST"; form.target = name; form.style.display = "none";
-      var fields = { EMAIL: addr }; fields[${JSON.stringify(cfg.mailchimp.botField)}] = "";
-      ${cfg.mailchimp.resultField ? `fields[${JSON.stringify(cfg.mailchimp.resultField)}] = ${JSON.stringify(h.signupLabel)};` : ""}
-      for (var k in fields) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = fields[k]; form.appendChild(i); }
-      document.body.appendChild(form); form.submit();
-    } catch (err) {}
+    window.hwSignup({ source: "habit", email: addr }, ${JSON.stringify(cfg.mailchimp)}, ${JSON.stringify(h.signupLabel)});
     f.style.display = "none";
     msg.innerHTML = 'You’re in! <a href="' + document.getElementById("workbook-link").getAttribute("href") + '">Download your workbook</a> and start Week 1 whenever you’re ready. Your Week 1 letter is just below.';
   });
@@ -1272,7 +1259,7 @@ legalPage("privacy-policy/", "Privacy Policy | My Inner Mind and Hallie Who",
     ["How we use it", [[
       "To run the app: saving your entries, showing your history, and running the community",
       "To manage your subscription",
-      "To send emails you signed up for, like a welcome email or your quiz result. You can unsubscribe any time.",
+      "To send emails you signed up for, like a welcome email or Hallie's monthly note, and to remember what you signed up for. You can unsubscribe any time.",
       "To keep the community safe, including reviewing reported content",
       "To write Warm Reflections and daily writing prompts, when you ask for them",
     ]]],
