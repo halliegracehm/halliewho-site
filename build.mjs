@@ -603,7 +603,7 @@ for (const p of PATTERNS) {
   const features = [
     ["Daily Journaling", "Write with mood tracking and tags. Your journal is private, and you can export it for free anytime."],
     ["The Confession Booth", "Say the thing you've never said out loud. Post anonymously, get kind replies, and tap \"Me too\" when someone's words feel like yours."],
-    ["Free Community Rooms", "Healing & Growth, Goals & Career, and Parenthood. Share with your name or stay anonymous."],
+    ["Private Circles", "A small, invite-only space to check in with friends and family. Joining is free, and starting one is part of the Community membership."],
     ["The Nest", "Your calm corner: a daily affirmation, breathwork, guided meditations, and ambient sounds."],
     ["Your Journey", "Streaks, mood charts, badges, a growth tree, and monthly recaps that show how far you've come."],
     ["Challenges", "Free, kind challenges like Joy Bingo and the Set It Down Walk."],
